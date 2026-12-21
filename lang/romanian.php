@@ -753,6 +753,32 @@
 	$lang['strxactid'] = 'ID tranzacţie';
 	$lang['strgid'] = 'ID global';
 
-
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Structură SQL nevalidă';
+	$lang['strsqlemptytitle'] = 'Interogare SQL goală';
+	$lang['strsqlemptymsg'] = 'Introduceţi o instrucţiune SQL înainte de executare.';
+	$lang['strsqlcontinueanyway'] = 'Continuă oricum';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Există o ghilimea simplă (\') neînchisă în interogare.';
+	$lang['strsqlopendoublequote'] = 'Există o ghilimea dublă (") neînchisă în interogare.';
+	$lang['strsqlextraparen'] = 'Există o paranteză de închidere ")" în plus în interogare.';
+	$lang['strsqlopenparen'] = 'Există o paranteză de deschidere "(" neînchisă în interogare.';
+	$lang['strsqlinvalidverb'] = 'Textul nu pare să înceapă cu o comandă SQL validă.';
+	$lang['strsqlincomplete'] = 'Interogarea SQL este incompletă (verificaţi câmpurile, tabelele sau punctul final).';
+	$lang['strsqlupdatemissingset'] = 'Instrucţiunii UPDATE îi lipseşte clauza SET.';
+	$lang['strsqlinsertmissinginto'] = 'Instrucţiunii INSERT îi lipseşte clauza INTO.';
+	$lang['strsqldeletemissingfrom'] = 'Instrucţiunii DELETE îi lipseşte clauza FROM.';
+	$lang['strsqlincompletetitle'] = 'Interogare SQL incompletă';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Trageţi un script SQL aici sau faceţi clic pentru a alege';
+	$lang['strsqldropsub'] = 'Formate acceptate: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Selectaţi fişierul';
+	$lang['strsqlchangefile'] = 'Schimbă';
+	$lang['strsqlremovefile'] = 'Eliminaţi fişierul selectat';
+	$lang['strsqlreadytoexecute'] = 'Pregătit pentru executare';
+	$lang['strclearupload'] = 'Golire';
+	$lang['strtoggletree'] = 'Comută arborele';
+	$lang['strexpandtree'] = 'Extinde arborele';
 
 ?>

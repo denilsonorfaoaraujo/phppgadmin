@@ -559,5 +559,33 @@
 
 	// Miscellaneous
 	$lang['strhelp'] = 'Hjälp';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Ogiltig SQL-struktur';
+	$lang['strsqlemptytitle'] = 'Tom SQL-fråga';
+	$lang['strsqlemptymsg'] = 'Ange en SQL-sats innan du kör.';
+	$lang['strsqlcontinueanyway'] = 'Fortsätt ändå';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Det finns ett oavslutat enkelt citationstecken (\') i frågan.';
+	$lang['strsqlopendoublequote'] = 'Det finns ett oavslutat dubbelt citationstecken (") i frågan.';
+	$lang['strsqlextraparen'] = 'Det finns en extra slutparentes ")" i frågan.';
+	$lang['strsqlopenparen'] = 'Det finns en oavslutad startparentes "(" i frågan.';
+	$lang['strsqlinvalidverb'] = 'Texten verkar inte börja med ett giltigt SQL-kommando.';
+	$lang['strsqlincomplete'] = 'SQL-frågan är ofullständig (kontrollera fält, tabeller eller avslutande punkt).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE-satsen saknar SET-klausul.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT-satsen saknar INTO-klausul.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE-satsen saknar FROM-klausul.';
+	$lang['strsqlincompletetitle'] = 'Ofullständig SQL-fråga';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Släpp ett SQL-skript här eller klicka för att välja';
+	$lang['strsqldropsub'] = 'Godkända format: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Välj fil';
+	$lang['strsqlchangefile'] = 'Byt';
+	$lang['strsqlremovefile'] = 'Ta bort vald fil';
+	$lang['strsqlreadytoexecute'] = 'Redo att köra';
+	$lang['strclearupload'] = 'Rensa';
+	$lang['strtoggletree'] = 'Växla trädvy';
+	$lang['strexpandtree'] = 'Expandera trädvy';
 
 ?>

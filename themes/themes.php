@@ -1,14 +1,10 @@
 <?php
 	/**
 	 * Available Themes for phpPgAdmin
-	 *
-	 * $Id: 
 	 */
 
-	// List of themes
-	
 	$appThemes = array(
-		'default' => 'Default',
+		'default' => 'Default (Moderno)',
 		'cappuccino' => 'Cappuccino',
 		'gotar' => 'Blue/Green',
 		'bootstrap' => 'Bootstrap3'

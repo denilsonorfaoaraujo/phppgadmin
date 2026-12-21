@@ -860,4 +860,33 @@
 	$lang['strftstabconfigs'] = '組態';
 	$lang['strftstabdicts'] = '字典';
 	$lang['strftstabparsers'] = '分析器';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'SQL 結構無效';
+	$lang['strsqlemptytitle'] = 'SQL 查詢為空';
+	$lang['strsqlemptymsg'] = '請在執行前輸入 SQL 陳述式。';
+	$lang['strsqlcontinueanyway'] = '仍要繼續';
+	$lang['strsqlok'] = '確定';
+	$lang['strsqlopensinglequote'] = '查詢中有未閉合的單引號 (\')。';
+	$lang['strsqlopendoublequote'] = '查詢中有未閉合的雙引號 (")。';
+	$lang['strsqlextraparen'] = '查詢中多出了右括號 ")"。';
+	$lang['strsqlopenparen'] = '查詢中有未閉合的左括號 "("。';
+	$lang['strsqlinvalidverb'] = '文字似乎不是以有效的 SQL 命令開頭。';
+	$lang['strsqlincomplete'] = 'SQL 查詢不完整（請檢查欄位、資料表或結尾的句點）。';
+	$lang['strsqlupdatemissingset'] = 'UPDATE 陳述式缺少 SET 子句。';
+	$lang['strsqlinsertmissinginto'] = 'INSERT 陳述式缺少 INTO 子句。';
+	$lang['strsqldeletemissingfrom'] = 'DELETE 陳述式缺少 FROM 子句。';
+	$lang['strsqlincompletetitle'] = 'SQL 查詢不完整';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = '將 SQL 腳本拖曳至此處或點擊選擇';
+	$lang['strsqldropsub'] = '支援的格式：.sql, .txt';
+	$lang['strsqlselectfile'] = '選取檔案';
+	$lang['strsqlchangefile'] = '更換';
+	$lang['strsqlremovefile'] = '移除所選檔案';
+	$lang['strsqlreadytoexecute'] = '準備執行';
+	$lang['strclearupload'] = '清除';
+	$lang['strtoggletree'] = '切換樹狀目錄';
+	$lang['strexpandtree'] = '展開樹狀目錄';
+	
 ?>

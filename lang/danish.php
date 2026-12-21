@@ -611,5 +611,33 @@
 	// Miscellaneous
 	$lang['strhelp'] = 'Hjælp';
 	$lang['strhelpicon'] = '?';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Ugyldig SQL-struktur';
+	$lang['strsqlemptytitle'] = 'Tom SQL-forespørgsel';
+	$lang['strsqlemptymsg'] = 'Indtast en SQL-sætning, før du udfører.';
+	$lang['strsqlcontinueanyway'] = 'Fortsæt alligevel';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Der er et uafsluttet enkelt anførselstegn (\') i forespørgslen.';
+	$lang['strsqlopendoublequote'] = 'Der er et uafsluttet dobbelt anførselstegn (") i forespørgslen.';
+	$lang['strsqlextraparen'] = 'Der er en overskydende slutparentes ")" i forespørgslen.';
+	$lang['strsqlopenparen'] = 'Der er en uafsluttet startparentes "(" i forespørgslen.';
+	$lang['strsqlinvalidverb'] = 'Teksten ser ikke ud til at begynde med en gyldig SQL-kommando.';
+	$lang['strsqlincomplete'] = 'SQL-forespørgslen er ufuldstændig (kontrollér felter, tabeller eller afsluttende punktum).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE-sætning mangler SET-klausul.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT-sætning mangler INTO-klausul.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE-sætning mangler FROM-klausul.';
+	$lang['strsqlincompletetitle'] = 'Ufuldstændig SQL-forespørgsel';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Træk et SQL-script hertil, eller klik for at vælge';
+	$lang['strsqldropsub'] = 'Understøttede formater: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Vælg fil';
+	$lang['strsqlchangefile'] = 'Skift';
+	$lang['strsqlremovefile'] = 'Fjern valgt fil';
+	$lang['strsqlreadytoexecute'] = 'Klar til udførelse';
+	$lang['strclearupload'] = 'Ryd';
+	$lang['strtoggletree'] = 'Skift trævisning';
+	$lang['strexpandtree'] = 'Udvid trævisning';
 
 ?>

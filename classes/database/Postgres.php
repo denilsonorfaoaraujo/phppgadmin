@@ -2530,58 +2530,82 @@ class Postgres extends ADODB_base {
 	 * @return -1 invalid parameters
 	 */
 	function editRow($table, $vars, $nulls, $format, $types, $keyarr) {
-		if (!is_array($vars) || !is_array($nulls) || !is_array($format) || !is_array($types))
+		if (!is_array($vars) || !is_array($nulls) || !is_array($format) || !is_array($types) || !is_array($keyarr))
 			return -1;
-		else {
-			$f_schema = $this->_schema;
-			$this->fieldClean($f_schema);
-			$this->fieldClean($table);
+		if (sizeof($vars) == 0 || count($keyarr) == 0)
+			return -1;
 
-			// Build clause
-			if (sizeof($vars) > 0) {
+		$f_schema = $this->_schema;
+		$this->fieldClean($f_schema);
+		$this->fieldClean($table);
 
-				foreach($vars as $key => $value) {
-					$this->fieldClean($key);
+		$sql = '';
+		foreach ($vars as $key => $value) {
+			$this->fieldClean($key);
 
-					// Handle NULL values
-					if (isset($nulls[$key])) $tmp = 'NULL';
-					else $tmp = $this->formatValue($types[$key], $format[$key], $value);
+			// Handle NULL values
+			if (isset($nulls[$key])) $tmp = 'NULL';
+			else $tmp = $this->formatValue($types[$key], $format[$key], $value);
 
-					if (isset($sql)) $sql .= ", \"{$key}\"={$tmp}";
-					else $sql = "UPDATE \"{$f_schema}\".\"{$table}\" SET \"{$key}\"={$tmp}";
-				}
-				$first = true;
-				foreach ($keyarr as $k => $v) {
-					$this->fieldClean($k);
-					$this->clean($v);
-					if ($first) {
-						$sql .= " WHERE \"{$k}\"='{$v}'";
-						$first = false;
-					}
-					else $sql .= " AND \"{$k}\"='{$v}'";
-				}
+			if ($sql !== '') $sql .= ", \"{$key}\"={$tmp}";
+			else $sql = "UPDATE \"{$f_schema}\".\"{$table}\" SET \"{$key}\"={$tmp}";
 		}
 
-			// Begin transaction.  We do this so that we can ensure only one row is
-			// edited
-			$status = $this->beginTransaction();
+		$first = true;
+		foreach ($keyarr as $k => $v) {
+			$this->fieldClean($k);
+			$this->clean($v);
+			if ($first) {
+				$sql .= " WHERE \"{$k}\"='{$v}'";
+				$first = false;
+			} else {
+				$sql .= " AND \"{$k}\"='{$v}'";
+			}
+		}
+
+		$status = $this->beginTransaction();
 		if ($status != 0) {
 			$this->rollbackTransaction();
-				return -1;
+			return -1;
 		}
 
-	   	$status = $this->execute($sql);
-			if ($status != 0) { // update failed
+		$status = $this->execute($sql);
+		if ($status != 0) { // update failed
+			error_log('phpPgAdmin editRow SQL error: ' . $this->conn->ErrorMsg() . ' | SQL: ' . $sql);
 			$this->rollbackTransaction();
-				return -1;
-			} elseif ($this->conn->Affected_Rows() != 1) { // more than one row could be updated
-				$this->rollbackTransaction();
-				return -2;
+			return -1;
 		}
 
-			// End transaction
+		$affected = $this->conn->Affected_Rows();
+		if ($affected === false || $affected === '' || $affected === null) {
+			$connId = $this->conn->_connectionID ?? null;
+			$queryId = $this->conn->_queryID ?? null;
+			if (is_resource($queryId) || (class_exists('PgSql\Result') && $queryId instanceof \PgSql\Result)) {
+				$affected = @pg_affected_rows($queryId);
+			} elseif (is_resource($connId) || (class_exists('PgSql\Connection') && $connId instanceof \PgSql\Connection)) {
+				$lastRes = @pg_get_result($connId);
+				if ($lastRes) {
+					$affected = @pg_affected_rows($lastRes);
+				}
+			}
+		}
+
+		// Fallback para ADOdb legado no PHP 8.x quando o driver não expõe Affected_Rows() em UPDATE
+		if ($affected === false || $affected === null || $affected === '') {
+			$errMsg = method_exists($this->conn, 'ErrorMsg') ? $this->conn->ErrorMsg() : '';
+			if ($errMsg === '') {
+				error_log('phpPgAdmin editRow fallback commit (Affected_Rows=false) | SQL: ' . $sql);
+				return $this->endTransaction();
+			}
+		}
+
+		if ((int)$affected !== 1) { // 0 or >1 rows affected
+			error_log('phpPgAdmin editRow affected=' . var_export($affected, true) . ' | SQL: ' . $sql);
+			$this->rollbackTransaction();
+			return -2;
+		}
+
 		return $this->endTransaction();
-	}
 	}
 
 	/**

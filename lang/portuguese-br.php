@@ -895,4 +895,33 @@
 	$lang['strftstabdicts'] = 'Dicionários';
 	$lang['strftstabparsers'] = 'Parsers';
 	$lang['strftscantparsercopy'] = 'Não é possível especificar ambos parser e modelo durante a criação da configuração de busca de texto.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Estrutura SQL inválida';
+	$lang['strsqlemptytitle'] = 'Consulta SQL vazia';
+	$lang['strsqlemptymsg'] = 'Informe uma instrução SQL antes de executar.';
+	$lang['strsqlcontinueanyway'] = 'Continuar mesmo assim';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Há uma aspa simples (\') aberta sem fechamento na consulta.';
+	$lang['strsqlopendoublequote'] = 'Há uma aspa dupla (") aberta sem fechamento na consulta.';
+	$lang['strsqlextraparen'] = 'Há parêntese de fechamento ")" sobrando na consulta.';
+	$lang['strsqlopenparen'] = 'Há parêntese "(" aberto sem fechamento na consulta.';
+	$lang['strsqlinvalidverb'] = 'O texto não parece iniciar com um comando SQL válido.';
+	$lang['strsqlincomplete'] = 'A consulta SQL está incompleta (verifique campos, tabelas ou ponto final).';
+	$lang['strsqlupdatemissingset'] = 'Comando UPDATE sem cláusula SET.';
+	$lang['strsqlinsertmissinginto'] = 'Comando INSERT sem cláusula INTO.';
+	$lang['strsqldeletemissingfrom'] = 'Comando DELETE sem cláusula FROM.';
+	$lang['strsqlincompletetitle'] = 'Consulta SQL incompleta';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Arraste um script SQL aqui ou clique para escolher';
+	$lang['strsqldropsub'] = 'Formatos aceitos: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Selecionar arquivo';
+	$lang['strsqlchangefile'] = 'Trocar';
+	$lang['strsqlremovefile'] = 'Remover arquivo selecionado';
+	$lang['strsqlreadytoexecute'] = 'Pronto para executar';
+	$lang['strclearupload'] = 'Limpar';
+	$lang['strtoggletree'] = 'Alternar árvore';
+	$lang['strexpandtree'] = 'Expandir árvore';
+	
 ?>

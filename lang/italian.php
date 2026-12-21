@@ -717,4 +717,33 @@
 	$lang['strpreparedxacts'] = 'Transazioni preparate';
 	$lang['strxactid'] = 'ID della transazione';
 	$lang['strgid'] = 'ID globale';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Struttura SQL non valida';
+	$lang['strsqlemptytitle'] = 'Query SQL vuota';
+	$lang['strsqlemptymsg'] = 'Inserisci un\'istruzione SQL prima di eseguire.';
+	$lang['strsqlcontinueanyway'] = 'Continua comunque';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'È presente un apice singolo (\') non chiuso nella query.';
+	$lang['strsqlopendoublequote'] = 'È presente un doppio apice (") non chiuso nella query.';
+	$lang['strsqlextraparen'] = 'È presente una parentesi chiusa ")" in eccesso nella query.';
+	$lang['strsqlopenparen'] = 'È presente una parentesi aperta "(" non chiusa nella query.';
+	$lang['strsqlinvalidverb'] = 'Il testo non sembra iniziare con un comando SQL valido.';
+	$lang['strsqlincomplete'] = 'La query SQL è incompleta (controlla campi, tabelle o il punto finale).';
+	$lang['strsqlupdatemissingset'] = 'L\'istruzione UPDATE è priva della clausola SET.';
+	$lang['strsqlinsertmissinginto'] = 'L\'istruzione INSERT è priva della clausola INTO.';
+	$lang['strsqldeletemissingsfrom'] = 'L\'istruzione DELETE è priva della clausola FROM.';
+	$lang['strsqlincompletetitle'] = 'Query SQL incompleta';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Trascina qui uno script SQL o clicca per scegliere';
+	$lang['strsqldropsub'] = 'Formati accettati: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Seleziona file';
+	$lang['strsqlchangefile'] = 'Cambia';
+	$lang['strsqlremovefile'] = 'Rimuovi file selezionato';
+	$lang['strsqlreadytoexecute'] = 'Pronto per l\'esecuzione';
+	$lang['strclearupload'] = 'Svuota';
+	$lang['strtoggletree'] = 'Attiva/disattiva albero';
+	$lang['strexpandtree'] = 'Espandi albero';
+	
 ?>

@@ -894,4 +894,33 @@
 	$lang['strftstabdicts'] = 'Diccionaris';
 	$lang['strftstabparsers'] = 'Analitzadors';
 	$lang['strftscantparsercopy'] = 'No es pot especificar alhora un analitzador i una plantilla durant la creació de la configuració de la cerca de text.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Estructura SQL no vàlida';
+	$lang['strsqlemptytitle'] = 'Consulta SQL buida';
+	$lang['strsqlemptymsg'] = 'Introduïu una instrucció SQL abans d\'executar.';
+	$lang['strsqlcontinueanyway'] = 'Continua igualment';
+	$lang['strsqlok'] = 'D\'acord';
+	$lang['strsqlopensinglequote'] = 'Hi ha una cometa simple (\') sense tancar a la consulta.';
+	$lang['strsqlopendoublequote'] = 'Hi ha una cometa doble (") sense tancar a la consulta.';
+	$lang['strsqlextraparen'] = 'Hi ha un parèntesi de tancament ")" de sobres a la consulta.';
+	$lang['strsqlopenparen'] = 'Hi ha un parèntesi d\'obertura "(" sense tancar a la consulta.';
+	$lang['strsqlinvalidverb'] = 'El text no sembla començar amb una ordre SQL vàlida.';
+	$lang['strsqlincomplete'] = 'La consulta SQL és incompleta (reviseu camps, taules o el punt final).';
+	$lang['strsqlupdatemissingset'] = 'La sentència UPDATE no té clàusula SET.';
+	$lang['strsqlinsertmissinginto'] = 'La sentència INSERT no té clàusula INTO.';
+	$lang['strsqldeletemissingfrom'] = 'La sentència DELETE no té clàusula FROM.';
+	$lang['strsqlincompletetitle'] = 'Consulta SQL incompleta';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Arrossegueu un script SQL aquí o feu clic per triar';
+	$lang['strsqldropsub'] = 'Formats acceptats: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Selecciona el fitxer';
+	$lang['strsqlchangefile'] = 'Canvia';
+	$lang['strsqlremovefile'] = 'Elimina el fitxer seleccionat';
+	$lang['strsqlreadytoexecute'] = 'Llest per executar';
+	$lang['strclearupload'] = 'Neteja';
+	$lang['strtoggletree'] = 'Commuta l\'arbre';
+	$lang['strexpandtree'] = 'Expandeix l\'arbre';
+	
 ?>

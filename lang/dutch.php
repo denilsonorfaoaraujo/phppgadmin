@@ -463,5 +463,33 @@
 	$lang['stroperatordropped'] = 'Operator verwijderd.';
 	$lang['stroperatordroppedbad'] = 'Verwijderen van de operator mislukt.';
 	$lang['strhelp'] = 'Help';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Ongeldige SQL-structuur';
+	$lang['strsqlemptytitle'] = 'Lege SQL-query';
+	$lang['strsqlemptymsg'] = 'Voer een SQL-opdracht in voordat u deze uitvoert.';
+	$lang['strsqlcontinueanyway'] = 'Toch doorgaan';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Er is een niet-gesloten enkel aanhalingsteken (\') in de query.';
+	$lang['strsqlopendoublequote'] = 'Er is een niet-gesloten dubbel aanhalingsteken (") in de query.';
+	$lang['strsqlextraparen'] = 'Er staat een overtollig sluithaakje ")" in de query.';
+	$lang['strsqlopenparen'] = 'Er is een niet-gesloten openingshaakje "(" in de query.';
+	$lang['strsqlinvalidverb'] = 'De tekst lijkt niet te beginnen met een geldig SQL-commando.';
+	$lang['strsqlincomplete'] = 'De SQL-query is onvolledig (controleer velden, tabellen of een afsluitende punt).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE-opdracht mist een SET-clausule.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT-opdracht mist een INTO-clausule.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE-opdracht mist een FROM-clausule.';
+	$lang['strsqlincompletetitle'] = 'Onvolledige SQL-query';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Sleep hier een SQL-script naartoe of klik om te kiezen';
+	$lang['strsqldropsub'] = 'Geaccepteerde formaten: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Bestand selecteren';
+	$lang['strsqlchangefile'] = 'Wijzigen';
+	$lang['strsqlremovefile'] = 'Geselecteerd bestand verwijderen';
+	$lang['strsqlreadytoexecute'] = 'Gereed om uit te voeren';
+	$lang['strclearupload'] = 'Wissen';
+	$lang['strtoggletree'] = 'Boomstructuur wisselen';
+	$lang['strexpandtree'] = 'Boomstructuur uitvouwen';
 
 ?>

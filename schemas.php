@@ -12,6 +12,14 @@
 	$action = (isset($_REQUEST['action'])) ? $_REQUEST['action'] : '';
 	if (!isset($msg)) $msg = '';
 
+	function _schemasHeadExtra() {
+		return '
+		<style type="text/css">
+			.ppg-panel { background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: var(--radius-md, 10px); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow-sm, 0 1px 2px rgba(15,23,42,.06)); }
+			.ppg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+		</style>';
+	}
+
 	/**
 	 * Show default list of schemas in the database
 	 */
@@ -20,7 +28,7 @@
 		global $lang;
 
 		$misc->printTrail('database');
-		$misc->printTabs('database','schemas');
+		$misc->printTabs('database', 'schemas');
 		$misc->printMsg($msg);
 
 		// Check that the DB actually supports schemas
@@ -53,10 +61,10 @@
 			),
 			'drop' => array(
 				'content' => $lang['strdrop'],
-				'attr'=> array (
-					'href' => array (
+				'attr' => array(
+					'href' => array(
 						'url' => 'schemas.php',
-						'urlvars' => array (
+						'urlvars' => array(
 							'action' => 'drop',
 							'nsp' => field('nspname')
 						)
@@ -66,10 +74,10 @@
 			),
 			'privileges' => array(
 				'content' => $lang['strprivileges'],
-				'attr'=> array (
-					'href' => array (
+				'attr' => array(
+					'href' => array(
 						'url' => 'privileges.php',
-						'urlvars' => array (
+						'urlvars' => array(
 							'subject' => 'schema',
 							'schema' => field('nspname')
 						)
@@ -78,10 +86,10 @@
 			),
 			'alter' => array(
 				'content' => $lang['stralter'],
-				'attr'=> array (
-					'href' => array (
+				'attr' => array(
+					'href' => array(
 						'url' => 'schemas.php',
-						'urlvars' => array (
+						'urlvars' => array(
 							'action' => 'alter',
 							'schema' => field('nspname')
 						)
@@ -94,11 +102,11 @@
 
 		$misc->printTable($schemas, $columns, $actions, 'schemas-schemas', $lang['strnoschemas']);
 
-		$misc->printNavLinks(array ('create' => array (
-				'attr'=> array (
-					'href' => array (
+		$misc->printNavLinks(array('create' => array(
+				'attr' => array(
+					'href' => array(
 						'url' => 'schemas.php',
-						'urlvars' => array (
+						'urlvars' => array(
 							'action' => 'create',
 							'server' => $_REQUEST['server'],
 							'database' => $_REQUEST['database']
@@ -127,19 +135,18 @@
 		$users = $data->getUsers();
 
 		$misc->printTrail('database');
-		$misc->printTitle($lang['strcreateschema'],'pg.schema.create');
+		$misc->printTitle($lang['strcreateschema'], 'pg.schema.create');
 		$misc->printMsg($msg);
 
-		echo "<form action=\"schemas.php\" method=\"post\">\n";
-		echo "<table style=\"width: 100%\">\n";
+		echo "<div class=\"ppg-panel\">\n<form action=\"schemas.php\" method=\"post\">\n<div class=\"table-wrap\">\n<table style=\"width: 100%\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
 		echo "\t\t<td class=\"data1\"><input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-			htmlspecialchars($_POST['formName']), "\" /></td>\n\t</tr>\n";
+			htmlspecialchars($_POST['formName'], ENT_QUOTES, 'UTF-8'), "\" /></td>\n\t</tr>\n";
 		// Owner
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strowner']}</th>\n";
 		echo "\t\t<td class=\"data1\">\n\t\t\t<select name=\"formAuth\">\n";
 		while (!$users->EOF) {
-			$uname = htmlspecialchars($users->fields['usename']);
+			$uname = htmlspecialchars($users->fields['usename'], ENT_QUOTES, 'UTF-8');
 			echo "\t\t\t\t<option value=\"{$uname}\"",
 				($uname == $_POST['formAuth']) ? ' selected="selected"' : '', ">{$uname}</option>\n";
 			$users->moveNext();
@@ -147,17 +154,17 @@
 		echo "\t\t\t</select>\n\t\t</td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
 		echo "\t\t<td class=\"data1\"><textarea name=\"formComment\" rows=\"3\" cols=\"32\">",
-			htmlspecialchars($_POST['formComment']), "</textarea></td>\n\t</tr>\n";
+			htmlspecialchars($_POST['formComment'], ENT_QUOTES, 'UTF-8'), "</textarea></td>\n\t</tr>\n";
 
-		echo "</table>\n";
-		echo "<p>\n";
+		echo "</table>\n</div>\n";
+		echo "<div class=\"ppg-actions\">\n";
 		echo "<input type=\"hidden\" name=\"action\" value=\"create\" />\n";
-		echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars($_REQUEST['database']), "\" />\n";
+		echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars($_REQUEST['database'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 		echo $misc->form;
 		echo "<input type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
 		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
-		echo "</p>\n";
-		echo "</form>\n";
+		echo "</div>\n";
+		echo "</form>\n</div>\n";
 	}
 
 	/**
@@ -173,9 +180,9 @@
 			if ($status == 0) {
 				$_reload_browser = true;
 				doDefault($lang['strschemacreated']);
-			}
-			else
+			} else {
 				doCreate($lang['strschemacreatedbad']);
+			}
 		}
 	}
 
@@ -187,7 +194,7 @@
 		global $data, $misc, $lang;
 
 		$misc->printTrail('schema');
-		$misc->printTitle($lang['stralter'],'pg.schema.alter');
+		$misc->printTitle($lang['stralter'], 'pg.schema.alter');
 		$misc->printMsg($msg);
 
 		$schema = $data->getSchemaByName($_REQUEST['schema']);
@@ -197,43 +204,42 @@
 			if (!isset($_POST['name'])) $_POST['name'] = $_REQUEST['schema'];
 			if (!isset($_POST['owner'])) $_POST['owner'] = $schema->fields['ownername'];
 
-			echo "<form action=\"schemas.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<div class=\"ppg-panel\">\n<form action=\"schemas.php\" method=\"post\">\n<div class=\"table-wrap\">\n<table>\n";
 
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
 			echo "\t\t\t<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-				htmlspecialchars($_POST['name']), "\" />\n";
+				htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo "\t\t</td>\n";
 			echo "\t</tr>\n";
 
 			if ($data->hasAlterSchemaOwner()) {
 				$users = $data->getUsers();
 				echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-					echo "<td class=\"data2\"><select name=\"owner\">";
-					while (!$users->EOF) {
-						$uname = $users->fields['usename'];
-						echo "<option value=\"", htmlspecialchars($uname), "\"",
-						($uname == $_POST['owner']) ? ' selected="selected"' : '', ">", htmlspecialchars($uname), "</option>\n";
-						$users->moveNext();
-					}
-					echo "</select></td></tr>\n";
+				echo "<td class=\"data2\"><select name=\"owner\">";
+				while (!$users->EOF) {
+					$uname = $users->fields['usename'];
+					echo "<option value=\"", htmlspecialchars($uname, ENT_QUOTES, 'UTF-8'), "\"",
+						($uname == $_POST['owner']) ? ' selected="selected"' : '', ">", htmlspecialchars($uname, ENT_QUOTES, 'UTF-8'), "</option>\n";
+					$users->moveNext();
+				}
+				echo "</select></td></tr>\n";
+			} else {
+				echo "<input name=\"owner\" value=\"", htmlspecialchars($_POST['owner'], ENT_QUOTES, 'UTF-8'), "\" type=\"hidden\" />";
 			}
-			else 
-				echo "<input name=\"owner\" value=\"{$_POST['owner']}\" type=\"hidden\" />";
 
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td class=\"data1\"><textarea cols=\"32\" rows=\"3\" name=\"comment\">", htmlspecialchars($_POST['comment']), "</textarea></td>\n";
+			echo "\t\t<td class=\"data1\"><textarea cols=\"32\" rows=\"3\" name=\"comment\">", htmlspecialchars($_POST['comment'], ENT_QUOTES, 'UTF-8'), "</textarea></td>\n";
 			echo "\t</tr>\n";
-			echo "</table>\n";
-			echo "<p><input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
-			echo "<input type=\"hidden\" name=\"schema\" value=\"", htmlspecialchars($_POST['schema']), "\" />\n";
+			echo "</table>\n</div>\n";
+			echo "<div class=\"ppg-actions\"><input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
+			echo "<input type=\"hidden\" name=\"schema\" value=\"", htmlspecialchars($_POST['schema'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo $misc->form;
 			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
-			echo "</form>\n";
+			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></div>\n";
+			echo "</form>\n</div>\n";
 		} else {
 			echo "<p>{$lang['strnodata']}</p>\n";
 		}
@@ -249,9 +255,9 @@
 		if ($status == 0) {
 			$_reload_browser = true;
 			doDefault($lang['strschemaaltered']);
-		}
-		else
+		} else {
 			doAlter($lang['strschemaalteredbad']);
+		}
 	}
 
 	/**
@@ -268,39 +274,37 @@
 
 		if ($confirm) {
 			$misc->printTrail('schema');
-			$misc->printTitle($lang['strdrop'],'pg.schema.drop');
+			$misc->printTitle($lang['strdrop'], 'pg.schema.drop');
 
-			echo "<form action=\"schemas.php\" method=\"post\">\n";
-			//If multi drop
+			echo "<div class=\"ppg-panel\">\n<form action=\"schemas.php\" method=\"post\">\n";
+			// If multi drop
 			if (isset($_REQUEST['ma'])) {
-				foreach($_REQUEST['ma'] as $v) {
+				foreach ($_REQUEST['ma'] as $v) {
 					$a = unserialize(htmlspecialchars_decode($v, ENT_QUOTES));
 					echo '<p>', sprintf($lang['strconfdropschema'], $misc->printVal($a['nsp'])), "</p>\n";
-					echo '<input type="hidden" name="nsp[]" value="', htmlspecialchars($a['nsp']), "\" />\n";
+					echo '<input type="hidden" name="nsp[]" value="', htmlspecialchars($a['nsp'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 				}
-			}
-			else {
+			} else {
 				echo "<p>", sprintf($lang['strconfdropschema'], $misc->printVal($_REQUEST['nsp'])), "</p>\n";
-				echo "<input type=\"hidden\" name=\"nsp\" value=\"", htmlspecialchars($_REQUEST['nsp']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"nsp\" value=\"", htmlspecialchars($_REQUEST['nsp'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			}
 
 			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<p><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
-			echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars($_REQUEST['database']), "\" />\n";
+			echo "<div class=\"ppg-actions\"><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
+			echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars($_REQUEST['database'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo $misc->form;
 			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
-			echo "</form>\n";
-		}
-		else {
+			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></div>\n";
+			echo "</form>\n</div>\n";
+		} else {
 			if (is_array($_POST['nsp'])) {
 				$msg = '';
 				$status = $data->beginTransaction();
 				if ($status == 0) {
-					foreach($_POST['nsp'] as $s) {
+					foreach ($_POST['nsp'] as $s) {
 						$status = $data->dropSchema($s, isset($_POST['cascade']));
 						if ($status == 0)
-							$msg.= sprintf('%s: %s<br />', htmlentities($s, ENT_QUOTES, 'UTF-8'), $lang['strschemadropped']);
+							$msg .= sprintf('%s: %s<br />', htmlentities($s, ENT_QUOTES, 'UTF-8'), $lang['strschemadropped']);
 						else {
 							$data->endTransaction();
 							doDefault(sprintf('%s%s: %s<br />', $msg, htmlentities($s, ENT_QUOTES, 'UTF-8'), $lang['strschemadroppedbad']));
@@ -308,21 +312,20 @@
 						}
 					}
 				}
-				if($data->endTransaction() == 0) {
-					// Everything went fine, back to the Default page....
+				if ($data->endTransaction() == 0) {
 					$_reload_browser = true;
 					doDefault($msg);
+				} else {
+					doDefault($lang['strschemadroppedbad']);
 				}
-				else doDefault($lang['strschemadroppedbad']);
-			}
-			else{
+			} else {
 				$status = $data->dropSchema($_POST['nsp'], isset($_POST['cascade']));
 				if ($status == 0) {
 					$_reload_browser = true;
 					doDefault($lang['strschemadropped']);
-				}
-				else
+				} else {
 					doDefault($lang['strschemadroppedbad']);
+				}
 			}
 		}
 	}
@@ -335,11 +338,10 @@
 		global $lang;
 
 		$misc->printTrail('schema');
-		$misc->printTabs('schema','export');
+		$misc->printTabs('schema', 'export');
 		$misc->printMsg($msg);
 
-		echo "<form action=\"dbexport.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<div class=\"ppg-panel\">\n<form action=\"dbexport.php\" method=\"post\">\n<div class=\"table-wrap\">\n<table>\n";
 		echo "<tr><th class=\"data\">{$lang['strformat']}</th><th class=\"data\" colspan=\"2\">{$lang['stroptions']}</th></tr>\n";
 		// Data only
 		echo "<tr><th class=\"data left\" rowspan=\"". ($data->hasServerOids() ? 2 : 1) ."\">";
@@ -367,7 +369,7 @@
 		if ($data->hasServerOids()) {
 			echo "<tr><td><label for=\"sd_oids\">{$lang['stroids']}</label></td><td><input type=\"checkbox\" id=\"sd_oids\" name=\"sd_oids\" /></td>\n</tr>\n";
 		}
-		echo "</table>\n";
+		echo "</table>\n</div>\n";
 
 		echo "<h3>{$lang['stroptions']}</h3>\n";
 		echo "<p><input type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
@@ -377,16 +379,14 @@
 			echo "<br /><input type=\"radio\" id=\"output3\" name=\"output\" value=\"gzipped\" /><label for=\"output3\">{$lang['strdownloadgzipped']}</label>\n";
 		}
 		echo "</p>\n";
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
+		echo "<div class=\"ppg-actions\"><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
 		echo "<input type=\"hidden\" name=\"subject\" value=\"schema\" />\n";
-        echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars($_REQUEST['database']), "\" />\n";
-        echo "<input type=\"hidden\" name=\"schema\" value=\"", htmlspecialchars($_REQUEST['schema']), "\" />\n";
+		echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars($_REQUEST['database'], ENT_QUOTES, 'UTF-8'), "\" />\n";
+		echo "<input type=\"hidden\" name=\"schema\" value=\"", htmlspecialchars($_REQUEST['schema'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
-		echo "</form>\n";
+		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></div>\n";
+		echo "</form>\n</div>\n";
 	}
-
-
 
 	/**
 	 * Generate XML for the browser tree.
@@ -395,7 +395,6 @@
 		global $misc, $data, $lang;
 
 		$schemas = $data->getSchemas();
-
 		$reqvars = $misc->getRequestVars('schema');
 
 		$attrs = array(
@@ -419,7 +418,6 @@
 		);
 
 		$misc->printTree($schemas, $attrs, 'schemas');
-
 		exit;
 	}
 
@@ -427,9 +425,7 @@
 		global $misc, $data, $lang;
 
 		$tabs = $misc->getNavTabs('schema');
-
 		$items = $misc->adjustTabsForTree($tabs);
-
 		$reqvars = $misc->getRequestVars('schema');
 
 		$attrs = array(
@@ -453,7 +449,7 @@
 	if ($action == 'tree') doTree();
 	if ($action == 'subtree') doSubTree();
 
-	$misc->printHeader($lang['strschemas']);
+	$misc->printHeader($lang['strschemas'], _schemasHeadExtra());
 	$misc->printBody();
 
 	if (isset($_POST['cancel'])) $action = '';

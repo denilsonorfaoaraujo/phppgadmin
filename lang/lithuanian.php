@@ -895,4 +895,33 @@ $lang['strftsinit'] = 'Init';
 	$lang['strftstabdicts'] = 'Žodynai';
 	$lang['strftstabparsers'] = 'Analizatoriai';
 	$lang['strftscantparsercopy'] = 'Negalima nurodyti kartu ir analizatoriaus, ir šablono, teksto paieškos konfikūracijos kūrimo metu.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Netinkama SQL struktūra';
+	$lang['strsqlemptytitle'] = 'Tuščia SQL užklausa';
+	$lang['strsqlemptymsg'] = 'Prieš vykdydami įveskite SQL sakinį.';
+	$lang['strsqlcontinueanyway'] = 'Vis tiek tęsti';
+	$lang['strsqlok'] = 'Gerai';
+	$lang['strsqlopensinglequote'] = 'Užklausoje yra neuždaryta vienguba kabutė (\').';
+	$lang['strsqlopendoublequote'] = 'Užklausoje yra neuždaryta dviguba kabutė (").';
+	$lang['strsqlextraparen'] = 'Užklausoje yra papildomas uždarantis skliaustas ")".';
+	$lang['strsqlopenparen'] = 'Užklausoje yra neuždarytas atidarantis skliaustas "(".';
+	$lang['strsqlinvalidverb'] = 'Atrodo, kad tekstas neprasideda tinkama SQL komanda.';
+	$lang['strsqlincomplete'] = 'SQL užklausa nebaigta (patikrinkite laukus, lenteles arba tašką gale).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE sakinyje trūksta SET sąlygos.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT sakinyje trūksta INTO sąlygos.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE sakinyje trūksta FROM sąlygos.';
+	$lang['strsqlincompletetitle'] = 'Nebaigta SQL užklausa';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Vilkite SQL skriptą čia arba spustelėkite, kad pasirinktumėte';
+	$lang['strsqldropsub'] = 'Priimtini formatai: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Pasirinkti failą';
+	$lang['strsqlchangefile'] = 'Keisti';
+	$lang['strsqlremovefile'] = 'Pašalinti pasirinktą failą';
+	$lang['strsqlreadytoexecute'] = 'Paruošta vykdyti';
+	$lang['strclearupload'] = 'Išvalyti';
+	$lang['strtoggletree'] = 'Perjungti medį';
+	$lang['strexpandtree'] = 'Išskleisti medį';
+	
 ?>

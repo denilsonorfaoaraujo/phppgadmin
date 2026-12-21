@@ -616,6 +616,34 @@
 	$lang['strtimefmt'] = 'jS M, Y g:iA';
 	$lang['strhelp'] = 'Hulp';
 	$lang['strhelpicon'] = '?';
-
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Ongeldige SQL-struktuur';
+	$lang['strsqlemptytitle'] = 'Leë SQL-navraag';
+	$lang['strsqlemptymsg'] = 'Voer \'n SQL-stelling in voordat jy uitvoer.';
+	$lang['strsqlcontinueanyway'] = 'Gaan tog voort';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Daar is \'n oop enkel-aanhalingsteken (\') in die navraag.';
+	$lang['strsqlopendoublequote'] = 'Daar is \'n oop dubbel-aanhalingsteken (") in die navraag.';
+	$lang['strsqlextraparen'] = 'Daar is \'n ekstra sluit-hakie ")" in die navraag.';
+	$lang['strsqlopenparen'] = 'Daar is \'n oop hakie "(" in die navraag.';
+	$lang['strsqlinvalidverb'] = 'Die teks lyk nie of dit met \'n geldige SQL-bevel begin nie.';
+	$lang['strsqlincomplete'] = 'Die SQL-navraag is onvolledig (kontroleer velde, tabelle of \'n punt aan die einde).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE-stelling kort \'n SET-klousule.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT-stelling kort \'n INTO-klousule.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE-stelling kort \'n FROM-klousule.';
+	$lang['strsqlincompletetitle'] = 'Onvolledige SQL-navraag';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Sleep \'n SQL-skrip hierheen of klik om te kies';
+	$lang['strsqldropsub'] = 'Aanvaarde formate: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Kies lêer';
+	$lang['strsqlchangefile'] = 'Verander';
+	$lang['strsqlremovefile'] = 'Verwyder geselekteerde lêer';
+	$lang['strsqlreadytoexecute'] = 'Gereed om uit te voer';
+	$lang['strclearupload'] = 'Maak skoon';
+	$lang['strtoggletree'] = 'Wissel boom';
+	$lang['strexpandtree'] = 'Vou boom oop';
+	
 ?>
 

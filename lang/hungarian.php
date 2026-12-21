@@ -897,5 +897,32 @@
 	$lang['strftstabparsers']  =  'Elemzők';
 	$lang['strftscantparsercopy'] = 'Nem állíthat be együtt elemzőt és sablont szövegkereső beállítás közben.';
     
-    
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Érvénytelen SQL-szerkezet';
+	$lang['strsqlemptytitle'] = 'Üres SQL-lekérdezés';
+	$lang['strsqlemptymsg'] = 'Végrehajtás előtt adjon meg egy SQL-utasítást.';
+	$lang['strsqlcontinueanyway'] = 'Folytatás mégis';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Lezáratlan egyszeres idézőjel (\') található a lekérdezésben.';
+	$lang['strsqlopendoublequote'] = 'Lezáratlan idézőjel (") található a lekérdezésben.';
+	$lang['strsqlextraparen'] = 'Felesleges záró zárójel ")" található a lekérdezésben.';
+	$lang['strsqlopenparen'] = 'Lezáratlan nyitó zárójel "(" található a lekérdezésben.';
+	$lang['strsqlinvalidverb'] = 'A szöveg látszólag nem érvényes SQL-paranccsal kezdődik.';
+	$lang['strsqlincomplete'] = 'Az SQL-lekérdezés hiányos (ellenőrizze a mezőket, táblákat vagy a záró pontot).';
+	$lang['strsqlupdatemissingset'] = 'Az UPDATE utasításból hiányzik a SET záradék.';
+	$lang['strsqlinsertmissinginto'] = 'Az INSERT utasításból hiányzik az INTO záradék.';
+	$lang['strsqldeletemissingfrom'] = 'A DELETE utasításból hiányzik a FROM záradék.';
+	$lang['strsqlincompletetitle'] = 'Hiányos SQL-lekérdezés';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Húzzon ide egy SQL-parancsfájlt, vagy kattintson a kiválasztáshoz';
+	$lang['strsqldropsub'] = 'Elfogadott formátumok: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Fájl kiválasztása';
+	$lang['strsqlchangefile'] = 'Csere';
+	$lang['strsqlremovefile'] = 'Kiválasztott fájl eltávolítása';
+	$lang['strsqlreadytoexecute'] = 'Végrehajtásra kész';
+	$lang['strclearupload'] = 'Törlés';
+	$lang['strtoggletree'] = 'Fa nézet váltása';
+	$lang['strexpandtree'] = 'Fa nézet kinyitása';
+	
 ?>

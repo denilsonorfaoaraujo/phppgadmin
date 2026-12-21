@@ -742,4 +742,33 @@ $lang['straggrneedsstype']  =  'You must specify the data type for the aggregate
 	$lang['strpreparedxacts']  =  'Przygotowane transakcje';
 	$lang['strxactid']  =  'ID transakcji';
 	$lang['strgid']  =  'Globalny ID';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Nieprawidłowa struktura SQL';
+	$lang['strsqlemptytitle'] = 'Puste zapytanie SQL';
+	$lang['strsqlemptymsg'] = 'Wpisz polecenie SQL przed wykonaniem.';
+	$lang['strsqlcontinueanyway'] = 'Kontynuuj mimo to';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'W zapytaniu znajduje się niezamknięty cudzysłów pojedynczy (\').';
+	$lang['strsqlopendoublequote'] = 'W zapytaniu znajduje się niezamknięty cudzysłów podwójny (").';
+	$lang['strsqlextraparen'] = 'W zapytaniu występuje nadmiarowy nawias zamykający ")".';
+	$lang['strsqlopenparen'] = 'W zapytaniu znajduje się niezamknięty nawias otwierający "(".';
+	$lang['strsqlinvalidverb'] = 'Tekst prawdopodobnie nie zaczyna się od poprawnego polecenia SQL.';
+	$lang['strsqlincomplete'] = 'Zapytanie SQL jest niekompletne (sprawdź pola, tabele lub kropkę na końcu).';
+	$lang['strsqlupdatemissingset'] = 'W poleceniu UPDATE brakuje klauzuli SET.';
+	$lang['strsqlinsertmissinginto'] = 'W poleceniu INSERT brakuje klauzuli INTO.';
+	$lang['strsqldeletemissingfrom'] = 'W poleceniu DELETE brakuje klauzuli FROM.';
+	$lang['strsqlincompletetitle'] = 'Niekompletne zapytanie SQL';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Przeciągnij tutaj skrypt SQL lub kliknij, aby wybrać';
+	$lang['strsqldropsub'] = 'Akceptowane formaty: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Wybierz plik';
+	$lang['strsqlchangefile'] = 'Zmień';
+	$lang['strsqlremovefile'] = 'Usuń wybrany plik';
+	$lang['strsqlreadytoexecute'] = 'Gotowe do wykonania';
+	$lang['strclearupload'] = 'Wyczyść';
+	$lang['strtoggletree'] = 'Przełącz drzewo';
+	$lang['strexpandtree'] = 'Rozwiń drzewo';
+	
 ?>

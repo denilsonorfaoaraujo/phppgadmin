@@ -582,5 +582,33 @@
 	$lang['strtopbar'] = '%s выполняется на %s:%s -- Вы зарегистрированы как "%s"';
 	$lang['strtimefmt'] = ' j-m-Y  g:i';
 	$lang['strhelp'] = 'Помощь';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Недопустимая структура SQL';
+	$lang['strsqlemptytitle'] = 'Пустой SQL-запрос';
+	$lang['strsqlemptymsg'] = 'Введите SQL-запрос перед выполнением.';
+	$lang['strsqlcontinueanyway'] = 'Всё равно продолжить';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'В запросе есть незакрытая одинарная кавычка (\').';
+	$lang['strsqlopendoublequote'] = 'В запросе есть незакрытая двойная кавычка (").';
+	$lang['strsqlextraparen'] = 'В запросе есть лишняя закрывающая скобка ")".';
+	$lang['strsqlopenparen'] = 'В запросе есть незакрытая открывающая скобка "(".';
+	$lang['strsqlinvalidverb'] = 'Текст не похож на допустимую команду SQL.';
+	$lang['strsqlincomplete'] = 'SQL-запрос неполный (проверьте поля, таблицы или точку в конце).';
+	$lang['strsqlupdatemissingset'] = 'В запросе UPDATE отсутствует предложение SET.';
+	$lang['strsqlinsertmissinginto'] = 'В запросе INSERT отсутствует предложение INTO.';
+	$lang['strsqldeletemissingfrom'] = 'В запросе DELETE отсутствует предложение FROM.';
+	$lang['strsqlincompletetitle'] = 'Неполный SQL-запрос';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Перетащите SQL-скрипт сюда или нажмите для выбора';
+	$lang['strsqldropsub'] = 'Допустимые форматы: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Выбрать файл';
+	$lang['strsqlchangefile'] = 'Заменить';
+	$lang['strsqlremovefile'] = 'Удалить выбранный файл';
+	$lang['strsqlreadytoexecute'] = 'Готово к выполнению';
+	$lang['strclearupload'] = 'Очистить';
+	$lang['strtoggletree'] = 'Переключить дерево';
+	$lang['strexpandtree'] = 'Развернуть дерево';
 
 ?>

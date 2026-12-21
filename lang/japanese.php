@@ -852,4 +852,33 @@ $lang['strftsinit']  =  'Init';
 	$lang['strftstabconfigs']  =  '設定';
 	$lang['strftstabdicts']  =  '辞書';
 	$lang['strftstabparsers']  =  'パーサー';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'SQL 構造が無効です';
+	$lang['strsqlemptytitle'] = 'SQL クエリが空です';
+	$lang['strsqlemptymsg'] = '実行する前に SQL 文を入力してください。';
+	$lang['strsqlcontinueanyway'] = 'このまま続行';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'クエリ内に閉じられていない単一引用符 (\') があります。';
+	$lang['strsqlopendoublequote'] = 'クエリ内に閉じられていない二重引用符 (") があります。';
+	$lang['strsqlextraparen'] = 'クエリ内に余分な閉じ括弧 ")" があります。';
+	$lang['strsqlopenparen'] = 'クエリ内に閉じられていない開き括弧 "(" があります。';
+	$lang['strsqlinvalidverb'] = '有効な SQL コマンドで始まっていないようです。';
+	$lang['strsqlincomplete'] = 'SQL クエリが不完全です（フィールド、テーブル、または末尾のドットを確認してください）。';
+	$lang['strsqlupdatemissingset'] = 'UPDATE 文に SET 句がありません。';
+	$lang['strsqlinsertmissinginto'] = 'INSERT 文に INTO 句がありません。';
+	$lang['strsqldeletemissingfrom'] = 'DELETE 文に FROM 句がありません。';
+	$lang['strsqlincompletetitle'] = '不完全な SQL クエリ';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'ここに SQL スクリプトをドロップするか、クリックして選択してください';
+	$lang['strsqldropsub'] = '対応形式: .sql, .txt';
+	$lang['strsqlselectfile'] = 'ファイルを選択';
+	$lang['strsqlchangefile'] = '変更';
+	$lang['strsqlremovefile'] = '選択したファイルを削除';
+	$lang['strsqlreadytoexecute'] = '実行準備完了';
+	$lang['strclearupload'] = 'クリア';
+	$lang['strtoggletree'] = 'ツリー表示を切り替え';
+	$lang['strexpandtree'] = 'ツリーを展開';
+	
 ?>

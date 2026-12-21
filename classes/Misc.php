@@ -539,15 +539,18 @@
 
 				echo "<head>\n";
 				echo "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n";
+				echo "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n";
 				// Theme
-				echo "<link rel=\"stylesheet\" href=\"themes/{$conf['theme']}/global.css\" type=\"text/css\" id=\"csstheme\" />\n";
+				$cssFile = "themes/{$conf['theme']}/global.css";
+				$cssVer = file_exists($cssFile) ? '?v=' . filemtime($cssFile) : '';
+				echo "<link rel=\"stylesheet\" href=\"{$cssFile}{$cssVer}\" type=\"text/css\" id=\"csstheme\" />\n";
 				echo "<link rel=\"shortcut icon\" href=\"images/themes/{$conf['theme']}/Favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n";
 				echo "<link rel=\"icon\" type=\"image/png\" href=\"images/themes/{$conf['theme']}/Introduction.png\" />\n";
 				echo "<script type=\"text/javascript\" src=\"libraries/js/jquery.js\"></script>";
 				echo "<script type=\"text/javascript\">// <!-- \n";
 				echo "$(function() { \n";
 				echo "  if (window.parent.frames.length > 1)\n";
-				echo "    $('#csstheme', window.parent.frames[0].document).attr('href','themes/{$conf['theme']}/global.css');\n";
+				echo "    $('#csstheme', window.parent.frames[0].document).attr('href','{$cssFile}{$cssVer}');\n";
 				echo "}); // --></script>\n";
 				echo "<title>", htmlspecialchars($appName);
 				if ($title != '') echo htmlspecialchars(" - {$title}");
@@ -579,9 +582,43 @@
 			if ($doBody) {
 				if (isset($_reload_browser)) $this->printReload(false);
 				elseif (isset($_reload_drop_database)) $this->printReload(true);
-				if (!isset($_no_bottom_link)) 
-					echo "<a href=\"#\" class=\"bottom_link\">".$lang['strgotoppage']."</a>";
+				if (!isset($_no_bottom_link))
+					echo "<a href=\"#\" class=\"bottom_link\">" . htmlspecialchars($lang['strgotoppage'] ?? '', ENT_QUOTES, 'UTF-8') . "</a>";
 
+				$ppgDropzoneI18n = array(
+					'dropTitle'       => $lang['strsqldroptitle'] ?? 'Drop a SQL script here or click to choose',
+					'dropSub'         => $lang['strsqldropsub'] ?? 'Accepted formats: .sql, .txt',
+					'selectFile'      => $lang['strsqlselectfile'] ?? 'Select file',
+					'changeFile'      => $lang['strsqlchangefile'] ?? 'Change',
+					'clear'           => $lang['strclearupload'] ?? 'Clear',
+					'removeFileTitle' => $lang['strsqlremovefile'] ?? 'Remove selected file',
+					'readyToExecute'  => $lang['strsqlreadytoexecute'] ?? 'Ready to execute',
+				);
+				$jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP;
+				echo "<script type=\"text/javascript\">window.ppgDropzoneI18n = " . json_encode($ppgDropzoneI18n, $jsonFlags) . ";</script>\n";
+				include_once('./libraries/sql_editor.inc.php');
+
+				$ppgSqlI18n = array(
+					'emptyTitle'        => $lang['strsqlemptytitle'] ?? 'Empty SQL query',
+					'emptyMsg'          => $lang['strsqlemptymsg'] ?? 'Enter a SQL statement before executing.',
+					'invalidTitle'      => $lang['strsqlvalidationtitle'] ?? 'Invalid SQL structure',
+					'incompleteTitle'   => $lang['strsqlincompletetitle'] ?? 'Incomplete SQL query',
+					'continueAnyway'    => $lang['strsqlcontinueanyway'] ?? 'Continue anyway',
+					'ok'                => $lang['strsqlok'] ?? 'OK',
+					'openSingleQuote'   => $lang['strsqlopensinglequote'] ?? "There is an unclosed single quote (') in the query.",
+					'openDoubleQuote'   => $lang['strsqlopendoublequote'] ?? 'There is an unclosed double quote (") in the query.',
+					'extraParen'        => $lang['strsqlextraparen'] ?? 'There is an extra closing parenthesis ")" in the query.',
+					'openParen'         => $lang['strsqlopenparen'] ?? 'There is an unclosed opening parenthesis "(" in the query.',
+					'invalidVerb'       => $lang['strsqlinvalidverb'] ?? 'The text does not appear to start with a valid SQL command.',
+					'incompleteQuery'   => $lang['strsqlincomplete'] ?? 'The SQL query is incomplete (check fields, tables, or trailing dot).',
+					'updateMissingSet'  => $lang['strsqlupdatemissingset'] ?? 'UPDATE statement missing SET clause.',
+					'insertMissingInto' => $lang['strsqlinsertmissinginto'] ?? 'INSERT statement missing INTO clause.',
+					'deleteMissingFrom' => $lang['strsqldeletemissingfrom'] ?? 'DELETE statement missing FROM clause.',
+				);
+
+				$jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP;
+				echo "<script type=\"text/javascript\">window.ppgSqlI18n = " . json_encode($ppgSqlI18n, $jsonFlags) . ";</script>\n";
+				echo "<script src=\"js/sql_autocomplete.js\" defer></script>\n";
 				echo "</body>\n";
 			}
 			echo "</html>\n";
@@ -679,7 +716,7 @@
 				$tabs = $this->getNavTabs($tabs);
 			}
 
-			echo "<table class=\"tabs\"><tr>\n";
+			echo "<div class=\"tabs-scroll\"><table class=\"tabs\"><tbody><tr>\n";
 			#echo "<div class=\"tabs\">\n";
 
 			if (count($tabs) > 0) 
@@ -712,7 +749,7 @@
 				}
 			}
 
-			echo "</tr></table>\n";
+			echo "</tr></tbody></table></div>\n";
 			#echo "</div>\n";
 		}
 
@@ -1965,7 +2002,7 @@
 							echo "<input type=\"hidden\" name=\"$k\" value=\"$v\" />";
 				}
 
-				echo "<table>\n";
+				echo "<div class=\"table-wrap\"><table>\n";
 				echo "<tr>\n";
 
                 // Handle cases where no class has been passed 
@@ -2062,7 +2099,7 @@
 					$tabledata->moveNext();
 					$i++;
 				}
-				echo "</table>\n";
+				echo "</table></div>\n";
 
 				// Multi action table footer w/ options & [un]check'em all
 				if ($has_ma) {
@@ -2070,7 +2107,7 @@
 					if (!isset($ma['default']) || !isset($actions[$ma['default']]))
 						$ma['default'] = null;
 					echo "<br />\n";
-					echo "<table>\n";
+					echo "<div class=\"table-wrap\"><table>\n";
 					echo "<tr>\n";
 					echo "<th class=\"data\" style=\"text-align: left\" colspan=\"3\">{$lang['stractionsonmultiplelines']}</th>\n";
 					echo "</tr>\n";
@@ -2091,7 +2128,7 @@
 					echo $misc->form;
 					echo "</td>\n";
 					echo "</tr>\n";
-					echo "</table>\n";
+					echo "</table></div>\n";
 					echo '</form>';
 				};
 

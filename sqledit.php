@@ -12,51 +12,49 @@
 	$action = (isset($_REQUEST['action'])) ? $_REQUEST['action'] : '';
 	if (!isset($msg)) $msg = '';
 
-	/**
-	 * Private function to display server and list of databases
-	 */
+	function _sqlPopupHeadExtra() {
+		return '
+		<style type="text/css">
+			.sql-panel { background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: var(--radius-md, 10px); padding: 14px; box-shadow: var(--shadow-sm, 0 1px 2px rgba(15,23,42,.06)); }
+			.sql-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+			.sql-editor { width: 100%; min-height: 190px; font-family: var(--font-mono, monospace); font-size: 13px; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--border-color, #cbd5e1); border-radius: var(--radius-sm, 6px); resize: vertical; }
+			.sql-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+		</style>';
+	}
+
 	function _printConnection() {
 		global $data, $action, $misc;
-		
-		// The javascript action on the select box reloads the
-		// popup whenever the server or database is changed.
-		// This ensures that the correct page encoding is used.
-		$onchange = "onchange=\"location.href='sqledit.php?action=" . 
+
+		$onchange = "onchange=\"location.href='sqledit.php?action=" .
 				urlencode($action) . "&amp;server=' + encodeURI(server.options[server.selectedIndex].value) + '&amp;database=' + encodeURI(database.options[database.selectedIndex].value) + ";
-		
-		// The exact URL to reload to is different between SQL and Find mode, however.
+
 		if ($action == 'find') {
 			$onchange .= "'&amp;term=' + encodeURI(term.value) + '&amp;filter=' + encodeURI(filter.value) + '&amp;'\"";
 		} else {
 			$onchange .= "'&amp;query=' + encodeURI(query.value) + '&amp;search_path=' + encodeURI(search_path.value) + (paginate.checked ? '&amp;paginate=on' : '')  + '&amp;'\"";
 		}
-		
+
 		$misc->printConnection($onchange);
 	}
-	
-	/**
-	 * Searches for a named database object
-	 */
+
 	function doFind() {
-		global $data, $misc;
-		global $lang, $conf;
-		
+		global $data, $misc, $lang, $conf;
+
 		if (!isset($_REQUEST['term'])) $_REQUEST['term'] = '';
 		if (!isset($_REQUEST['filter'])) $_REQUEST['filter'] = '';
-		
-		$misc->printHeader($lang['strfind']);
-		
-		// Bring to the front always
+
+		$misc->printHeader($lang['strfind'], _sqlPopupHeadExtra());
+
 		echo "<body onload=\"window.focus();\">\n";
-		
+
 		$misc->printTabs($misc->getNavTabs('popup'), 'find');
-		
+
+		echo "<div class=\"sql-panel\">\n";
 		echo "<form action=\"database.php\" method=\"post\" target=\"detail\">\n";
 		_printConnection();
-		echo "<p><input name=\"term\" value=\"", htmlspecialchars($_REQUEST['term']), 
-			"\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" />\n";
-			
-		// Output list of filters.  This is complex due to all the 'has' and 'conf' feature possibilities
+		echo "<div class=\"sql-row\"><input name=\"term\" value=\"", htmlspecialchars($_REQUEST['term'], ENT_QUOTES, 'UTF-8'),
+			"\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" placeholder=\"Buscar objeto...\" />\n";
+
 		echo "<select name=\"filter\">\n";
 		echo "\t<option value=\"\"", ($_REQUEST['filter'] == '') ? ' selected="selected"' : '', ">{$lang['strallobjects']}</option>\n";
 		echo "\t<option value=\"SCHEMA\"", ($_REQUEST['filter'] == 'SCHEMA') ? ' selected="selected"' : '', ">{$lang['strschemas']}</option>\n";
@@ -79,62 +77,54 @@
 			echo "\t<option value=\"LANGUAGE\"", ($_REQUEST['filter'] == 'LANGUAGE') ? ' selected="selected"' : '', ">{$lang['strlanguages']}</option>\n";
 		}
 		echo "</select>\n";
-					
-		echo "<input type=\"submit\" value=\"{$lang['strfind']}\" />\n";
-		echo "<input type=\"hidden\" name=\"action\" value=\"find\" /></p>\n";
-		echo "</form>\n";
 
-		// Default focus
+		echo "<input type=\"submit\" value=\"", htmlspecialchars($lang['strfind'], ENT_QUOTES, 'UTF-8'), "\" />\n";
+		echo "<input type=\"hidden\" name=\"action\" value=\"find\" /></div>\n";
+		echo "</form></div>\n";
+
 		$misc->setFocus('forms[0].term');
 	}
 
-	/**
-	 * Allow execution of arbitrary SQL statements on a database
-	 */
 	function doDefault() {
-		global $data, $misc;
-		global $lang; 
-		
+		global $data, $misc, $lang;
+
 		if (!isset($_SESSION['sqlquery'])) $_SESSION['sqlquery'] = '';
-		
-		$misc->printHeader($lang['strsql']);
-		
-		// Bring to the front always
+
+		$misc->printHeader($lang['strsql'], _sqlPopupHeadExtra());
+
 		echo "<body onload=\"window.focus();\">\n";
-		
+
 		$misc->printTabs($misc->getNavTabs('popup'), 'sql');
-		
+
+		echo "<div class=\"sql-panel\">\n";
 		echo "<form action=\"sql.php\" method=\"post\" enctype=\"multipart/form-data\" target=\"detail\">\n";
 		_printConnection();
 		echo "\n";
 		if (!isset($_REQUEST['search_path']))
-			$_REQUEST['search_path'] = implode(',',$data->getSearchPath());
-		
-		echo "<p><label>";
+			$_REQUEST['search_path'] = implode(',', $data->getSearchPath());
+
+		echo "<div class=\"sql-row\"><label>";
 		$misc->printHelp($lang['strsearchpath'], 'pg.schema.search_path');
 		echo ": <input type=\"text\" name=\"search_path\" size=\"50\" value=\"",
-			htmlspecialchars($_REQUEST['search_path']), "\" /></label></p>\n";
-		
-		echo "<textarea style=\"width:98%;\" rows=\"10\" cols=\"50\" name=\"query\">",
-			htmlspecialchars($_SESSION['sqlquery']), "</textarea>\n";
+			htmlspecialchars($_REQUEST['search_path'], ENT_QUOTES, 'UTF-8'), "\" /></label></div>\n";
 
-		// Check that file uploads are enabled
+		echo "<textarea class=\"sql-editor\" rows=\"10\" cols=\"50\" name=\"query\" spellcheck=\"false\">",
+			htmlspecialchars($_SESSION['sqlquery'], ENT_QUOTES, 'UTF-8'), "</textarea>\n";
+
 		if (ini_get('file_uploads')) {
-			// Don't show upload option if max size of uploads is zero
 			$max_size = $misc->inisizeToBytes(ini_get('upload_max_filesize'));
 			if (is_double($max_size) && $max_size > 0) {
-				echo "<p><input type=\"hidden\" name=\"MAX_FILE_SIZE\" value=\"{$max_size}\" />\n";
-				echo "<label for=\"script\">{$lang['struploadscript']}</label> <input id=\"script\" name=\"script\" type=\"file\" /></p>\n";
+				echo "<div class=\"sql-row\"><input type=\"hidden\" name=\"MAX_FILE_SIZE\" value=\"{$max_size}\" />\n";
+				echo "<label for=\"script\">{$lang['struploadscript']}</label> <input id=\"script\" name=\"script\" type=\"file\" /></div>\n";
 			}
 		}
 
-		echo "<p><label for=\"paginate\"><input type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " />&nbsp;{$lang['strpaginate']}</label></p>\n";
-		
-		echo "<p><input type=\"submit\" name=\"execute\" accesskey=\"r\" value=\"{$lang['strexecute']}\" />\n";
-		echo "<input type=\"reset\" accesskey=\"q\" value=\"{$lang['strreset']}\" /></p>\n";
-		echo "</form>\n";
-		
-		// Default focus
+		echo "<div class=\"sql-row\"><label for=\"paginate\"><input type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " />&nbsp;{$lang['strpaginate']}</label></div>\n";
+
+		echo "<div class=\"sql-actions\"><input type=\"submit\" name=\"execute\" accesskey=\"r\" value=\"", htmlspecialchars($lang['strexecute'], ENT_QUOTES, 'UTF-8'), "\" />\n";
+		echo "<input type=\"reset\" accesskey=\"q\" value=\"", htmlspecialchars($lang['strreset'], ENT_QUOTES, 'UTF-8'), "\" /></div>\n";
+		echo "</form></div>\n";
+
 		$misc->setFocus('forms[0].query');
 	}
 
@@ -147,10 +137,7 @@
 			doDefault();
 			break;
 	}
-	
-	// Set the name of the window
+
 	$misc->setWindowName('sqledit');
-	
 	$misc->printFooter();
-	
 ?>

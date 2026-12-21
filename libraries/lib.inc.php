@@ -3,7 +3,7 @@
 	/**
 	 * Function library read in upon startup
 	 *
-	 * $Id: lib.inc.php,v 1.123 2008/04/06 01:10:35 xzilla Exp $
+	 * $Id: lib.inc.php,v 1.124 2026/12/20 00:07:00 xzilla Exp $
 	 */
 
 	include_once('./libraries/decorator.inc.php');
@@ -16,11 +16,11 @@
 	$appName = 'phpPgAdmin';
 
 	// Application version
-	$appVersion = '7.13.0';
+	$appVersion = '8.0';
 
 	// PostgreSQL and PHP minimum version
 	$postgresqlMinVer = '7.4';
-	$phpMinVer = '7.2';
+	$phpMinVer = '8.0';
 
 	// Check the version of PHP
 	if (version_compare(phpversion(), $phpMinVer, '<'))

@@ -894,4 +894,33 @@
 	$lang['strftstabdicts'] = 'Slovníky';
 	$lang['strftstabparsers'] = 'Analyzátory';
 	$lang['strftscantparsercopy'] = 'Při vytváření nastavení textového vyhledávání nemůžete naráz zadat analyzátor i šablonu.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Neplatná struktura SQL';
+	$lang['strsqlemptytitle'] = 'Prázdný dotaz SQL';
+	$lang['strsqlemptymsg'] = 'Před spuštěním zadejte příkaz SQL.';
+	$lang['strsqlcontinueanyway'] = 'Přesto pokračovat';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'V dotazu je neuzavřená jednoduchá uvozovka (\').';
+	$lang['strsqlopendoublequote'] = 'V dotazu je neuzavřená dvojitá uvozovka (").';
+	$lang['strsqlextraparen'] = 'V dotazu je přebývající uzavírací závorka ")".';
+	$lang['strsqlopenparen'] = 'V dotazu je neuzavřená otevírací závorka "(".';
+	$lang['strsqlinvalidverb'] = 'Text zřejmě nezačíná platným příkazem SQL.';
+	$lang['strsqlincomplete'] = 'Dotaz SQL je neúplný (zkontrolujte pole, tabulky nebo tečku na konci).';
+	$lang['strsqlupdatemissingset'] = 'Příkazu UPDATE chybí klauzule SET.';
+	$lang['strsqlinsertmissinginto'] = 'Příkazu INSERT chybí klauzule INTO.';
+	$lang['strsqldeletemissingfrom'] = 'Příkazu DELETE chybí klauzule FROM.';
+	$lang['strsqlincompletetitle'] = 'Neúplný dotaz SQL';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Přetáhněte sem skript SQL nebo kliknutím vyberte';
+	$lang['strsqldropsub'] = 'Podporované formáty: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Vybrat soubor';
+	$lang['strsqlchangefile'] = 'Změnit';
+	$lang['strsqlremovefile'] = 'Odebrat vybraný soubor';
+	$lang['strsqlreadytoexecute'] = 'Připraveno ke spuštění';
+	$lang['strclearupload'] = 'Vymazat';
+	$lang['strtoggletree'] = 'Přepnout strom';
+	$lang['strexpandtree'] = 'Rozbalit strom';
+	
 ?>

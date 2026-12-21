@@ -849,4 +849,33 @@
 	$lang['strftstabconfigs'] = 'Volltextsuch-Konfigurationen';
 	$lang['strftstabdicts'] = 'Wörterbücher';
 	$lang['strftstabparsers'] = 'Parser';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Ungültige SQL-Struktur';
+	$lang['strsqlemptytitle'] = 'Leere SQL-Abfrage';
+	$lang['strsqlemptymsg'] = 'Geben Sie vor dem Ausführen eine SQL-Anweisung ein.';
+	$lang['strsqlcontinueanyway'] = 'Trotzdem fortfahren';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'In der Abfrage ist ein einfaches Anführungszeichen (\') nicht geschlossen.';
+	$lang['strsqlopendoublequote'] = 'In der Abfrage ist ein doppeltes Anführungszeichen (") nicht geschlossen.';
+	$lang['strsqlextraparen'] = 'In der Abfrage ist eine schließende Klammer ")" zu viel.';
+	$lang['strsqlopenparen'] = 'In der Abfrage ist eine öffnende Klammer "(" nicht geschlossen.';
+	$lang['strsqlinvalidverb'] = 'Der Text scheint nicht mit einem gültigen SQL-Befehl zu beginnen.';
+	$lang['strsqlincomplete'] = 'Die SQL-Abfrage ist unvollständig (prüfen Sie Felder, Tabellen oder einen abschließenden Punkt).';
+	$lang['strsqlupdatemissingset'] = 'Der UPDATE-Anweisung fehlt die SET-Klausel.';
+	$lang['strsqlinsertmissinginto'] = 'Der INSERT-Anweisung fehlt die INTO-Klausel.';
+	$lang['strsqldeletemissingfrom'] = 'Der DELETE-Anweisung fehlt die FROM-Klausel.';
+	$lang['strsqlincompletetitle'] = 'Unvollständige SQL-Abfrage';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'SQL-Skript hierher ziehen oder zum Auswählen klicken';
+	$lang['strsqldropsub'] = 'Akzeptierte Formate: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Datei auswählen';
+	$lang['strsqlchangefile'] = 'Ändern';
+	$lang['strsqlremovefile'] = 'Ausgewählte Datei entfernen';
+	$lang['strsqlreadytoexecute'] = 'Bereit zum Ausführen';
+	$lang['strclearupload'] = 'Leeren';
+	$lang['strtoggletree'] = 'Baumansicht umschalten';
+	$lang['strexpandtree'] = 'Baumansicht aufklappen';
+	
 ?>

@@ -906,4 +906,33 @@
 	$lang['strftstabdicts'] = 'Dicionarios';
 	$lang['strftstabparsers'] = 'Analizadores';
 	$lang['strftscantparsercopy'] = 'Non se pode especificar tanto un analizador coma un modelo durante a creación dunha configuración de busca de texto.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Estrutura SQL non válida';
+	$lang['strsqlemptytitle'] = 'Consulta SQL baleira';
+	$lang['strsqlemptymsg'] = 'Introduza unha instrución SQL antes de executala.';
+	$lang['strsqlcontinueanyway'] = 'Continuar de todos modos';
+	$lang['strsqlok'] = 'Aceptar';
+	$lang['strsqlopensinglequote'] = 'Hai unha comiña simple (\') sen pechar na consulta.';
+	$lang['strsqlopendoublequote'] = 'Hai unha comiña dobre (") sen pechar na consulta.';
+	$lang['strsqlextraparen'] = 'Hai unha paréntese de peche ")" de máis na consulta.';
+	$lang['strsqlopenparen'] = 'Hai unha paréntese de apertura "(" sen pechar na consulta.';
+	$lang['strsqlinvalidverb'] = 'O texto non semella comezar cunha orde SQL válida.';
+	$lang['strsqlincomplete'] = 'A consulta SQL está incompleta (comprobe os campos, as táboas ou o punto final).';
+	$lang['strsqlupdatemissingset'] = 'Á instrución UPDATE fáltalle a cláusula SET.';
+	$lang['strsqlinsertmissinginto'] = 'Á instrución INSERT fáltalle a cláusula INTO.';
+	$lang['strsqldeletemissingfrom'] = 'Á instrución DELETE fáltalle a cláusula FROM.';
+	$lang['strsqlincompletetitle'] = 'Consulta SQL incompleta';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Arrastre un guión SQL aquí ou prema para escoller';
+	$lang['strsqldropsub'] = 'Formatos admitidos: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Seleccionar ficheiro';
+	$lang['strsqlchangefile'] = 'Cambiar';
+	$lang['strsqlremovefile'] = 'Eliminar o ficheiro seleccionado';
+	$lang['strsqlreadytoexecute'] = 'Listo para executar';
+	$lang['strclearupload'] = 'Limpar';
+	$lang['strtoggletree'] = 'Alternar a árbore';
+	$lang['strexpandtree'] = 'Expandir a árbore';
+	
 ?>

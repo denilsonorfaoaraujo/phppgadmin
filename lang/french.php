@@ -902,4 +902,33 @@ $lang['strconfcluster']  =  'Are you sure you want to cluster on "%s"?';
 	$lang['strpluginnotfound']  =  'Erreur: greffon \'%s\' non trouvé. Vérifiez si le greffon existe dans le répertoire plugins/, ou si ce greffon a un fichier plugin.php. Les noms des greffons sont sensibles aux majuscules.';
 	$lang['stractionnotfound']  =  'Erreur: action \'%s\' non trouvée dans le greffon \'%s\', ou elle n\'a pas été déclarée comme une action.';
 	$lang['strhooknotfound']  =  'Erreur: Le hook \'%s\' n\'est pas disponible.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Structure SQL invalide';
+	$lang['strsqlemptytitle'] = 'Requête SQL vide';
+	$lang['strsqlemptymsg'] = 'Saisissez une instruction SQL avant de l\'exécuter.';
+	$lang['strsqlcontinueanyway'] = 'Continuer quand même';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Il y a un guillemet simple (\') non fermé dans la requête.';
+	$lang['strsqlopendoublequote'] = 'Il y a un guillemet double (") non fermé dans la requête.';
+	$lang['strsqlextraparen'] = 'Il y a une parenthèse fermante ")" en trop dans la requête.';
+	$lang['strsqlopenparen'] = 'Il y a une parenthèse ouvrante "(" non fermée dans la requête.';
+	$lang['strsqlinvalidverb'] = 'Le texte ne semble pas commencer par une commande SQL valide.';
+	$lang['strsqlincomplete'] = 'La requête SQL est incomplète (vérifiez les champs, les tables ou le point final).';
+	$lang['strsqlupdatemissingset'] = 'Instruction UPDATE sans clause SET.';
+	$lang['strsqlinsertmissinginto'] = 'Instruction INSERT sans clause INTO.';
+	$lang['strsqldeletemissingfrom'] = 'Instruction DELETE sans clause FROM.';
+	$lang['strsqlincompletetitle'] = 'Requête SQL incomplète';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Glissez un script SQL ici ou cliquez pour choisir';
+	$lang['strsqldropsub'] = 'Formats acceptés : .sql, .txt';
+	$lang['strsqlselectfile'] = 'Sélectionner un fichier';
+	$lang['strsqlchangefile'] = 'Modifier';
+	$lang['strsqlremovefile'] = 'Supprimer le fichier sélectionné';
+	$lang['strsqlreadytoexecute'] = 'Prêt à être exécuté';
+	$lang['strclearupload'] = 'Effacer';
+	$lang['strtoggletree'] = 'Basculer l\'arborescence';
+	$lang['strexpandtree'] = 'Déplier l\'arborescence';
+	
 ?>

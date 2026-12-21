@@ -522,6 +522,34 @@
 	// Miscellaneous
 	$lang['strtopbar'] = '%s зйаЯЬЮбХдгб ЮС %s:%s -- їй кСвХЧЩгдвЩвЯзСЮй ЫСЫ "%s"';
 	$lang['strtimefmt'] = ' j-m-Y  g:i';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'SQL-ийн бүтэц буруу байна';
+	$lang['strsqlemptytitle'] = 'Хоосон SQL хүсэлт';
+	$lang['strsqlemptymsg'] = 'Ажиллуулахын өмнө SQL илэрхийлэл оруулна уу.';
+	$lang['strsqlcontinueanyway'] = 'Ямар ч байсан үргэлжлүүлэх';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'Хүсэлтэд хаагдаагүй дан хашилт (\') байна.';
+	$lang['strsqlopendoublequote'] = 'Хүсэлтэд хаагдаагүй давхар хашилт (") байна.';
+	$lang['strsqlextraparen'] = 'Хүсэлтэд илүү хаалтын хаалт ")" байна.';
+	$lang['strsqlopenparen'] = 'Хүсэлтэд хаагдаагүй нээлтийн хаалт "(" байна.';
+	$lang['strsqlinvalidverb'] = 'Текст хүчинтэй SQL командаар эхэлсэн шинжгүй байна.';
+	$lang['strsqlincomplete'] = 'SQL хүсэлт дутуу байна (талбар, хүснэгт эсвэл төгсгөлийн цэгийг шалгана уу).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE илэрхийлэлд SET нөхцөл дутуу байна.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT илэрхийлэлд INTO нөхцөл дутуу байна.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE илэрхийлэлд FROM нөхцөл дутуу байна.';
+	$lang['strsqlincompletetitle'] = 'Дутуу SQL хүсэлт';
+
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'SQL скриптийг энд чирж тавих эсвэл дарж сонгоно уу';
+	$lang['strsqldropsub'] = 'Зөвшөөрөгдөх формат: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Файл сонгох';
+	$lang['strsqlchangefile'] = 'Солих';
+	$lang['strsqlremovefile'] = 'Сонгосон файлыг хасах';
+	$lang['strsqlreadytoexecute'] = 'Ажиллуулахад бэлэн';
+	$lang['strclearupload'] = 'Цэвэрлэх';
+	$lang['strtoggletree'] = 'Мод сэлгэх';
+	$lang['strexpandtree'] = 'Мод дэлгэх';
 
 ?>
 

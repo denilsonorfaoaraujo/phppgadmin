@@ -127,7 +127,7 @@
 	$conf['min_password_length'] = 1;
 
 	// Width of the left frame in pixels (object browser)
-	$conf['left_width'] = 200;
+	$conf['left_width'] = 280;
 
 	// Which look & feel theme to use
 	$conf['theme'] = 'default';

@@ -8,9 +8,18 @@
 
 	// Include application functions
 	include_once('./libraries/lib.inc.php');
-	
+
 	$action = (isset($_REQUEST['action'])) ? $_REQUEST['action'] : '';
 	if (!isset($msg)) $msg = '';
+
+	function _privilegesHeadExtra() {
+		return '
+		<style type="text/css">
+			.ppg-panel { background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: var(--radius-md, 10px); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow-sm, 0 1px 2px rgba(15,23,42,.06)); }
+			.ppg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+			.priv-checks { display: flex; flex-direction: column; gap: 4px; }
+		</style>';
+	}
 
 	/**
 	 * Grant permissions on an object to a user
@@ -19,50 +28,45 @@
 	 * @param $msg (optional) A message to show
 	 */
 	function doAlter($confirm, $mode, $msg = '') {
-		global $data, $misc;
-		global $lang;
+		global $data, $misc, $lang;
 
 		if (!isset($_REQUEST['username'])) $_REQUEST['username'] = array();
 		if (!isset($_REQUEST['groupname'])) $_REQUEST['groupname'] = array();
 		if (!isset($_REQUEST['privilege'])) $_REQUEST['privilege'] = array();
-	
+
 		if ($confirm) {
-			// Get users from the database
 			$users = $data->getUsers();
-			// Get groups from the database
 			$groups = $data->getGroups();
-		
+
 			$misc->printTrail($_REQUEST['subject']);
-			
+
 			switch ($mode) {
 				case 'grant':
-					$misc->printTitle($lang['strgrant'],'pg.privilege.grant');
+					$misc->printTitle($lang['strgrant'], 'pg.privilege.grant');
 					break;
 				case 'revoke':
-					$misc->printTitle($lang['strrevoke'],'pg.privilege.revoke');
+					$misc->printTitle($lang['strrevoke'], 'pg.privilege.revoke');
 					break;
 			}
 			$misc->printMsg($msg);
-			
-			echo "<form action=\"privileges.php\" method=\"post\">\n";
-			echo "<table>\n";
+
+			echo "<div class=\"ppg-panel\">\n<form action=\"privileges.php\" method=\"post\">\n<div class=\"table-wrap\"><table>\n";
 			echo "<tr><th class=\"data left\">{$lang['strusers']}</th>\n";
 			echo "<td class=\"data1\"><select name=\"username[]\" multiple=\"multiple\" size=\"", min(6, $users->recordCount()), "\">\n";
 			while (!$users->EOF) {
-				$uname = htmlspecialchars($users->fields['usename']);
+				$uname = htmlspecialchars($users->fields['usename'], ENT_QUOTES, 'UTF-8');
 				echo "<option value=\"{$uname}\"",
 					in_array($users->fields['usename'], $_REQUEST['username']) ? ' selected="selected"' : '', ">{$uname}</option>\n";
 				$users->moveNext();
 			}
 			echo "</select></td></tr>\n";
-			echo "<tr><th class=\"data left\">{$lang['strgroups']}</th>\n";
-			echo "<td class=\"data1\">\n";
-			echo "<input type=\"checkbox\" id=\"public\" name=\"public\"", (isset($_REQUEST['public']) ? ' checked="checked"' : ''), " /><label for=\"public\">PUBLIC</label>\n";
-			// Only show groups if there are groups!
+
+			echo "<tr><th class=\"data left\">{$lang['strgroups']}</th>\n<td class=\"data1\">\n";
+			echo "<label for=\"public\"><input type=\"checkbox\" id=\"public\" name=\"public\"", (isset($_REQUEST['public']) ? ' checked="checked"' : ''), " /> PUBLIC</label>\n";
 			if ($groups->recordCount() > 0) {
 				echo "<br /><select name=\"groupname[]\" multiple=\"multiple\" size=\"", min(6, $groups->recordCount()), "\">\n";
 				while (!$groups->EOF) {
-					$gname = htmlspecialchars($groups->fields['groname']);
+					$gname = htmlspecialchars($groups->fields['groname'], ENT_QUOTES, 'UTF-8');
 					echo "<option value=\"{$gname}\"",
 						in_array($groups->fields['groname'], $_REQUEST['groupname']) ? ' selected="selected"' : '', ">{$gname}</option>\n";
 					$groups->moveNext();
@@ -70,70 +74,61 @@
 				echo "</select>\n";
 			}
 			echo "</td></tr>\n";
-			echo "<tr><th class=\"data left required\">{$lang['strprivileges']}</th>\n";
-			echo "<td class=\"data1\">\n";
-			foreach ($data->privlist[$_REQUEST['subject']] as $v) {
-				$v = htmlspecialchars($v);
-				echo "<input type=\"checkbox\" id=\"privilege[$v]\" name=\"privilege[$v]\"", 
-							isset($_REQUEST['privilege'][$v]) ? ' checked="checked"' : '', " /><label for=\"privilege[$v]\">{$v}</label><br />\n";
-			}
-			echo "</td></tr>\n";
-			// Grant option
-			if ($data->hasGrantOption()) {
-				echo "<tr><th class=\"data left\">{$lang['stroptions']}</th>\n";
-				echo "<td class=\"data1\">\n";
-				if ($mode == 'grant') {
-					echo "<input type=\"checkbox\" id=\"grantoption\" name=\"grantoption\"", 
-								isset($_REQUEST['grantoption']) ? ' checked="checked"' : '', " /><label for=\"grantoption\">GRANT OPTION</label>\n";
-				}
-				elseif ($mode == 'revoke') {
-					echo "<input type=\"checkbox\" id=\"grantoption\" name=\"grantoption\"", 
-								isset($_REQUEST['grantoption']) ? ' checked="checked"' : '', " /><label for=\"grantoption\">GRANT OPTION FOR</label><br />\n";
-					echo "<input type=\"checkbox\" id=\"cascade\" name=\"cascade\"", 
-								isset($_REQUEST['cascade']) ? ' checked="checked"' : '', " /><label for=\"cascade\">CASCADE</label><br />\n";
-				}
-				echo "</td></tr>\n";
-			}
-			echo "</table>\n";
 
-			echo "<p><input type=\"hidden\" name=\"action\" value=\"save\" />\n";
-			echo "<input type=\"hidden\" name=\"mode\" value=\"", htmlspecialchars($mode), "\" />\n";
-			echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars($_REQUEST['subject']), "\" />\n";
+			echo "<tr><th class=\"data left required\">{$lang['strprivileges']}</th>\n<td class=\"data1\"><div class=\"priv-checks\">\n";
+			foreach ($data->privlist[$_REQUEST['subject']] as $v) {
+				$vEsc = htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+				echo "<label for=\"privilege[{$vEsc}]\"><input type=\"checkbox\" id=\"privilege[{$vEsc}]\" name=\"privilege[{$vEsc}]\"",
+					isset($_REQUEST['privilege'][$v]) ? ' checked="checked"' : '', " /> {$vEsc}</label>\n";
+			}
+			echo "</div></td></tr>\n";
+
+			if ($data->hasGrantOption()) {
+				echo "<tr><th class=\"data left\">{$lang['stroptions']}</th>\n<td class=\"data1\"><div class=\"priv-checks\">\n";
+				if ($mode == 'grant') {
+					echo "<label for=\"grantoption\"><input type=\"checkbox\" id=\"grantoption\" name=\"grantoption\"",
+						isset($_REQUEST['grantoption']) ? ' checked="checked"' : '', " /> GRANT OPTION</label>\n";
+				} elseif ($mode == 'revoke') {
+					echo "<label for=\"grantoption\"><input type=\"checkbox\" id=\"grantoption\" name=\"grantoption\"",
+						isset($_REQUEST['grantoption']) ? ' checked="checked"' : '', " /> GRANT OPTION FOR</label>\n";
+					echo "<label for=\"cascade\"><input type=\"checkbox\" id=\"cascade\" name=\"cascade\"",
+						isset($_REQUEST['cascade']) ? ' checked="checked"' : '', " /> CASCADE</label>\n";
+				}
+				echo "</div></td></tr>\n";
+			}
+			echo "</table></div>\n";
+
+			echo "<div class=\"ppg-actions\"><input type=\"hidden\" name=\"action\" value=\"save\" />\n";
+			echo "<input type=\"hidden\" name=\"mode\" value=\"", htmlspecialchars($mode, ENT_QUOTES, 'UTF-8'), "\" />\n";
+			echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars($_REQUEST['subject'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			if (isset($_REQUEST[$_REQUEST['subject'].'_oid']))
-				echo "<input type=\"hidden\" name=\"", htmlspecialchars($_REQUEST['subject'].'_oid'),
-					"\" value=\"", htmlspecialchars($_REQUEST[$_REQUEST['subject'].'_oid']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"", htmlspecialchars($_REQUEST['subject']),
-				"\" value=\"", htmlspecialchars($_REQUEST[$_REQUEST['subject']]), "\" />\n";
+				echo "<input type=\"hidden\" name=\"", htmlspecialchars($_REQUEST['subject'].'_oid', ENT_QUOTES, 'UTF-8'),
+					"\" value=\"", htmlspecialchars($_REQUEST[$_REQUEST['subject'].'_oid'], ENT_QUOTES, 'UTF-8'), "\" />\n";
+			echo "<input type=\"hidden\" name=\"", htmlspecialchars($_REQUEST['subject'], ENT_QUOTES, 'UTF-8'),
+				"\" value=\"", htmlspecialchars($_REQUEST[$_REQUEST['subject']], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			if ($_REQUEST['subject'] == 'column')
-				echo "<input type=\"hidden\" name=\"table\" value=\"",
-					htmlspecialchars($_REQUEST['table']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table'], ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo $misc->form;
 			if ($mode == 'grant')
 				echo "<input type=\"submit\" name=\"grant\" value=\"{$lang['strgrant']}\" />\n";
 			elseif ($mode == 'revoke')
 				echo "<input type=\"submit\" name=\"revoke\" value=\"{$lang['strrevoke']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>";
-			echo "</form>\n";
-		}
-		else {
-			// Determine whether object should be ref'd by name or oid.
+			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></div>\n";
+			echo "</form>\n</div>\n";
+		} else {
 			if (isset($_REQUEST[$_REQUEST['subject'].'_oid']))
 				$object = $_REQUEST[$_REQUEST['subject'].'_oid'];
 			else
 				$object = $_REQUEST[$_REQUEST['subject']];
 
-			if (isset($_REQUEST['table'])) $table = $_REQUEST['table'];
-			else $table = null;
+			$table = isset($_REQUEST['table']) ? $_REQUEST['table'] : null;
 			$status = $data->setPrivileges(($mode == 'grant') ? 'GRANT' : 'REVOKE', $_REQUEST['subject'], $object,
 				isset($_REQUEST['public']), $_REQUEST['username'], $_REQUEST['groupname'], array_keys($_REQUEST['privilege']),
 				isset($_REQUEST['grantoption']), isset($_REQUEST['cascade']), $table);
 
-			if ($status == 0)
-				doDefault($lang['strgranted']);
-			elseif ($status == -3 || $status == -4)
-				doAlter(true, $_REQUEST['mode'], $lang['strgrantbad']);
-			else
-				doAlter(true, $_REQUEST['mode'], $lang['strgrantfailed']);
+			if ($status == 0) doDefault($lang['strgranted']);
+			elseif ($status == -3 || $status == -4) doAlter(true, $_REQUEST['mode'], $lang['strgrantbad']);
+			else doAlter(true, $_REQUEST['mode'], $lang['strgrantfailed']);
 		}
 	}
 
@@ -141,14 +136,10 @@
 	 * Show permissions on a database, namespace, relation, language or function
 	 */
 	function doDefault($msg = '') {
-		global $data, $misc, $database;
-		global $lang;
+		global $data, $misc, $lang;
 
 		$misc->printTrail($_REQUEST['subject']);
-		
-		# @@@FIXME: This switch is just a temporary solution,
-		# need a better way, maybe every type of object should
-		# have a tab bar???
+
 		switch ($_REQUEST['subject']) {
 			case 'server':
 			case 'database':
@@ -163,36 +154,32 @@
 		}
 		$misc->printMsg($msg);
 
-		// Determine whether object should be ref'd by name or oid.
 		if (isset($_REQUEST[$_REQUEST['subject'].'_oid']))
 			$object = $_REQUEST[$_REQUEST['subject'].'_oid'];
 		else
 			$object = $_REQUEST[$_REQUEST['subject']];
-		
-		// Get the privileges on the object, given its type
+
 		if ($_REQUEST['subject'] == 'column')
 			$privileges = $data->getPrivileges($object, 'column', $_REQUEST['table']);
 		else
 			$privileges = $data->getPrivileges($object, $_REQUEST['subject']);
 
 		if (sizeof($privileges) > 0) {
-			echo "<table>\n";
+			echo "<div class=\"table-wrap\"><table>\n";
 			if ($data->hasRoles())
 				echo "<tr><th class=\"data\">{$lang['strrole']}</th>";
 			else
 				echo "<tr><th class=\"data\">{$lang['strtype']}</th><th class=\"data\">{$lang['struser']}/{$lang['strgroup']}</th>";
 
 			foreach ($data->privlist[$_REQUEST['subject']] as $v2) {
-				// Skip over ALL PRIVILEGES
 				if ($v2 == 'ALL PRIVILEGES') continue;
-				echo "<th class=\"data\">{$v2}</th>\n";
+				echo "<th class=\"data\">", htmlspecialchars($v2, ENT_QUOTES, 'UTF-8'), "</th>\n";
 			}
 			if ($data->hasGrantOption()) {
 				echo "<th class=\"data\">{$lang['strgrantor']}</th>";
 			}
 			echo "</tr>\n";
 
-			// Loop over privileges, outputting them
 			$i = 0;
 			foreach ($privileges as $v) {
 				$id = (($i % 2) == 0 ? '1' : '2');
@@ -201,14 +188,9 @@
 					echo "<td>", $misc->printVal($v[0]), "</td>\n";
 				echo "<td>", $misc->printVal($v[1]), "</td>\n";
 				foreach ($data->privlist[$_REQUEST['subject']] as $v2) {
-					// Skip over ALL PRIVILEGES
 					if ($v2 == 'ALL PRIVILEGES') continue;
 					echo "<td>";
-					if (in_array($v2, $v[2]))
-						echo $lang['stryes'];
-					else
-						echo $lang['strno'];
-					// If we have grant option for this, end mark
+					echo in_array($v2, $v[2]) ? $lang['stryes'] : $lang['strno'];
 					if ($data->hasGrantOption() && in_array($v2, $v[4])) echo $lang['strasterisk'];
 					echo "</td>\n";
 				}
@@ -219,13 +201,11 @@
 				$i++;
 			}
 
-			echo "</table>";
-		}
-		else {
+			echo "</table></div>\n";
+		} else {
 			echo "<p>{$lang['strnoprivileges']}</p>\n";
 		}
-		
-		// Links for granting to a user or group
+
 		switch ($_REQUEST['subject']) {
 			case 'table':
 			case 'view':
@@ -250,90 +230,56 @@
 
 		$subject = $_REQUEST['subject'];
 		$object = $_REQUEST[$_REQUEST['subject']];
-		
+
 		if ($_REQUEST['subject'] == 'function') {
-			$objectoid = $_REQUEST[$_REQUEST['subject'].'_oid'];
-			$urlvars = array (
+			$urlvars = array(
 				'action' => 'alter',
 				'server' => $_REQUEST['server'],
 				'database' => $_REQUEST['database'],
 				'schema' => $_REQUEST['schema'],
 				$subject => $object,
-				"{$subject}_oid" => $objectoid,
-				'subject'=> $subject
+				"{$subject}_oid" => $_REQUEST[$_REQUEST['subject'].'_oid'],
+				'subject' => $subject
 			);
-		}
-		else if ($_REQUEST['subject'] == 'column') {
-			$urlvars = array (
+		} elseif ($_REQUEST['subject'] == 'column') {
+			$urlvars = array(
 				'action' => 'alter',
 				'server' => $_REQUEST['server'],
 				'database' => $_REQUEST['database'],
 				'schema' => $_REQUEST['schema'],
 				$subject => $object,
-				'subject'=> $subject
+				'subject' => $subject
 			);
-
-			if (isset($_REQUEST['table']))
-				$urlvars['table'] = $_REQUEST['table'];
-			else
-				$urlvars['view'] = $_REQUEST['view'];
-		}
-		else {
-			$urlvars = array (
+			if (isset($_REQUEST['table'])) $urlvars['table'] = $_REQUEST['table'];
+			else $urlvars['view'] = $_REQUEST['view'];
+		} else {
+			$urlvars = array(
 				'action' => 'alter',
 				'server' => $_REQUEST['server'],
 				'database' => $_REQUEST['database'],
 				$subject => $object,
-				'subject'=> $subject
+				'subject' => $subject
 			);
-			if (isset($_REQUEST['schema'])) {
-				$urlvars['schema'] = $_REQUEST['schema'];
-			}
+			if (isset($_REQUEST['schema'])) $urlvars['schema'] = $_REQUEST['schema'];
 		}
 
-		$navlinks = array (
-			'grant' => array (
-				'attr'=> array (
-					'href' => array (
-						'url' => 'privileges.php',
-						'urlvars' => array_merge($urlvars, array('mode' => 'grant'))
-					)
-				),
-				'content' => $lang['strgrant']
-			),
-			'revoke' => array (
-				'attr'=> array (
-					'href' => array (
-						'url' => 'privileges.php',
-						'urlvars' => array_merge($urlvars, array('mode' => 'revoke'))
-					)
-				),
-				'content' => $lang['strrevoke']
-			)
+		$navlinks = array(
+			'grant' => array('attr' => array('href' => array('url' => 'privileges.php', 'urlvars' => array_merge($urlvars, array('mode' => 'grant')))), 'content' => $lang['strgrant']),
+			'revoke' => array('attr' => array('href' => array('url' => 'privileges.php', 'urlvars' => array_merge($urlvars, array('mode' => 'revoke')))), 'content' => $lang['strrevoke'])
 		);
 
 		if (isset($allurl)) {
-			$navlinks[$alllabel] = array (
-				'attr'=> array (
-					'href' => array (
-						'url' => $allurl,
-						'urlvars' => array (
-							'server' => $_REQUEST['server'],
-							'database' => $_REQUEST['database']
-						)
-					)
-				),
+			$navlinks[$alllabel] = array(
+				'attr' => array('href' => array('url' => $allurl, 'urlvars' => array('server' => $_REQUEST['server'], 'database' => $_REQUEST['database']))),
 				'content' => $alltxt
 			);
-			if (isset($_REQUEST['schema'])) {
-				$navlinks[$alllabel]['attr']['href']['urlvars']['schema'] = $_REQUEST['schema'];
-			}
+			if (isset($_REQUEST['schema'])) $navlinks[$alllabel]['attr']['href']['urlvars']['schema'] = $_REQUEST['schema'];
 		}
 
 		$misc->printNavLinks($navlinks, 'privileges-privileges', get_defined_vars());
 	}
 
-	$misc->printHeader($lang['strprivileges']);
+	$misc->printHeader($lang['strprivileges'], _privilegesHeadExtra());
 	$misc->printBody();
 
 	switch ($action) {
@@ -347,8 +293,7 @@
 		default:
 			doDefault();
 			break;
-	}	
+	}
 
 	$misc->printFooter();
-	
 ?>

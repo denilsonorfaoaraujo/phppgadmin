@@ -638,4 +638,33 @@ $lang['strcannotdumponwindows']  =  'Dumping of complex table and schema names o
 	$lang['strloading']  =  'Yükleniyor...';
 	$lang['strerrorloading']  =  'Yükleme hatası';
 	$lang['strclicktoreload']  =  'Yeniden yüklemek için tıklayın.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Geçersiz SQL yapısı';
+	$lang['strsqlemptytitle'] = 'Boş SQL sorgusu';
+	$lang['strsqlemptymsg'] = 'Çalıştırmadan önce bir SQL ifadesi girin.';
+	$lang['strsqlcontinueanyway'] = 'Yine de devam et';
+	$lang['strsqlok'] = 'Tamam';
+	$lang['strsqlopensinglequote'] = 'Sorguda kapatılmamış tek tırnak (\') var.';
+	$lang['strsqlopendoublequote'] = 'Sorguda kapatılmamış çift tırnak (") var.';
+	$lang['strsqlextraparen'] = 'Sorguda fazla kapanış parantezi ")" var.';
+	$lang['strsqlopenparen'] = 'Sorguda kapatılmamış açılış parantezi "(" var.';
+	$lang['strsqlinvalidverb'] = 'Metin geçerli bir SQL komutuyla başlamıyor gibi görünüyor.';
+	$lang['strsqlincomplete'] = 'SQL sorgusu eksik (alanları, tabloları veya sondaki noktayı kontrol edin).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE ifadesinde SET yan tümcesi eksik.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT ifadesinde INTO yan tümcesi eksik.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE ifadesinde FROM yan tümcesi eksik.';
+	$lang['strsqlincompletetitle'] = 'Eksik SQL sorgusu';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'SQL betiğini buraya bırakın veya seçmek için tıklayın';
+	$lang['strsqldropsub'] = 'Kabul edilen biçimler: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Dosya seç';
+	$lang['strsqlchangefile'] = 'Değiştir';
+	$lang['strsqlremovefile'] = 'Seçili dosyayı kaldır';
+	$lang['strsqlreadytoexecute'] = 'Çalıştırmaya hazır';
+	$lang['strclearupload'] = 'Temizle';
+	$lang['strtoggletree'] = 'Ağacı değiştir';
+	$lang['strexpandtree'] = 'Ağacı genişlet';
+	
 ?>

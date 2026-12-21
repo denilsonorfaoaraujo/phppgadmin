@@ -577,5 +577,33 @@ $lang['strloginfailed'] = 'لم تنجح عملية الدخول';
  $lang['strtopbar'] = '%s يعمل على %s:%s -- You are logged in as user "%s"';
  $lang['strtimefmt'] = 'jS M, Y g:iA';
  $lang['strhelp'] = 'مساعدة';
+ 
+ // SQL Autocomplete & Validation Modal
+ $lang['strsqlvalidationtitle'] = 'بنية SQL غير صالحة';
+ $lang['strsqlemptytitle'] = 'استعلام SQL فارغ';
+ $lang['strsqlemptymsg'] = 'أدخل عبارة SQL قبل التنفيذ.';
+ $lang['strsqlcontinueanyway'] = 'المتابعة على أي حال';
+ $lang['strsqlok'] = 'موافق';
+ $lang['strsqlopensinglequote'] = 'توجد علامة اقتباس مفردة (\') غير مغلقة في الاستعلام.';
+ $lang['strsqlopendoublequote'] = 'توجد علامة اقتباس مزدوجة (") غير مغلقة في الاستعلام.';
+ $lang['strsqlextraparen'] = 'يوجد قوس إغلاق ")" زائد في الاستعلام.';
+ $lang['strsqlopenparen'] = 'يوجد قوس فتح "(" غير مغلق في الاستعلام.';
+ $lang['strsqlinvalidverb'] = 'لا يبدو أن النص يبدأ بأمر SQL صالح.';
+ $lang['strsqlincomplete'] = 'استعلام SQL غير مكتمل (تحقق من الحقول أو الجداول أو النقطة الختامية).';
+ $lang['strsqlupdatemissingset'] = 'عبارة UPDATE تفتقد إلى بند SET.';
+ $lang['strsqlinsertmissinginto'] = 'عبارة INSERT تفتقد إلى بند INTO.';
+ $lang['strsqldeletemissingfrom'] = 'عبارة DELETE تفتقد إلى بند FROM.';
+ $lang['strsqlincompletetitle'] = 'استعلام SQL غير مكتمل';
+ 
+ // SQL Upload Button and Toggle Tree Button
+ $lang['strsqldroptitle'] = 'اسحب نص SQL هنا أو انقر للاختيار';
+ $lang['strsqldropsub'] = 'الصيغ المقبولة: .sql, .txt';
+ $lang['strsqlselectfile'] = 'اختر ملفًا';
+ $lang['strsqlchangefile'] = 'تغيير';
+ $lang['strsqlremovefile'] = 'إزالة الملف المحدد';
+ $lang['strsqlreadytoexecute'] = 'جاهز للتنفيذ';
+ $lang['strclearupload'] = 'مسح';
+ $lang['strtoggletree'] = 'تبديل الشجرة';
+ $lang['strexpandtree'] = 'توسيع الشجرة';
 
 ?>

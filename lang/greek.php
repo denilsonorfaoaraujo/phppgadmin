@@ -741,4 +741,33 @@
 	$lang['strpreparedxacts'] = 'Ετοιμες συναλλαγές';
 	$lang['strxactid'] = 'Ταυτότητα';
 	$lang['strgid'] = 'Γενική ταυτότητα';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Μη έγκυρη δομή SQL';
+	$lang['strsqlemptytitle'] = 'Κενό ερώτημα SQL';
+	$lang['strsqlemptymsg'] = 'Εισαγάγετε μια εντολή SQL πριν από την εκτέλεση.';
+	$lang['strsqlcontinueanyway'] = 'Συνέχεια ούτως ή άλλως';
+	$lang['strsqlok'] = 'Εντάξει';
+	$lang['strsqlopensinglequote'] = 'Υπάρχει ένα μονό εισαγωγικό (\') που δεν έχει κλείσει στο ερώτημα.';
+	$lang['strsqlopendoublequote'] = 'Υπάρχει ένα διπλό εισαγωγικό (") που δεν έχει κλείσει στο ερώτημα.';
+	$lang['strsqlextraparen'] = 'Υπάρχει μια επιπλέον κλειστή παρένθεση ")" στο ερώτημα.';
+	$lang['strsqlopenparen'] = 'Υπάρχει μια ανοιχτή παρένθεση "(" που δεν έχει κλείσει στο ερώτημα.';
+	$lang['strsqlinvalidverb'] = 'Το κείμενο δεν φαίνεται να ξεκινά με έγκυρη εντολή SQL.';
+	$lang['strsqlincomplete'] = 'Το ερώτημα SQL είναι ελλιπές (ελέγξτε πεδία, πίνακες ή την τελεία στο τέλος).';
+	$lang['strsqlupdatemissingset'] = 'Στην εντολή UPDATE λείπει η ρήτρα SET.';
+	$lang['strsqlinsertmissinginto'] = 'Στην εντολή INSERT λείπει η ρήτρα INTO.';
+	$lang['strsqldeletemissingfrom'] = 'Στην εντολή DELETE λείπει η ρήτρα FROM.';
+	$lang['strsqlincompletetitle'] = 'Ελλιπές ερώτημα SQL';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Σύρετε ένα σενάριο SQL εδώ ή κάντε κλικ για επιλογή';
+	$lang['strsqldropsub'] = 'Αποδεκτές μορφές: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Επιλογή αρχείου';
+	$lang['strsqlchangefile'] = 'Αλλαγή';
+	$lang['strsqlremovefile'] = 'Αφαίρεση επιλεγμένου αρχείου';
+	$lang['strsqlreadytoexecute'] = 'Έτοιμο για εκτέλεση';
+	$lang['strclearupload'] = 'Καθαρισμός';
+	$lang['strtoggletree'] = 'Εναλλαγή δέντρου';
+	$lang['strexpandtree'] = 'Ανάπτυξη δέντρου';
+	
 ?>

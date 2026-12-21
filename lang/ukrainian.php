@@ -580,5 +580,33 @@
         $lang['strtopbar'] = '%s виконується на %s:%s -- Ви зареєструвались як "%s"';
         $lang['strtimefmt'] = ' j-m-Y  g:i';
         $lang['strhelp'] = 'Допомога';
+		
+		// SQL Autocomplete & Validation Modal
+        $lang['strsqlvalidationtitle'] = 'Неприпустима структура SQL';
+        $lang['strsqlemptytitle'] = 'Порожній SQL-запит';
+        $lang['strsqlemptymsg'] = 'Введіть SQL-запит перед виконанням.';
+        $lang['strsqlcontinueanyway'] = 'Усе одно продовжити';
+        $lang['strsqlok'] = 'Гаразд';
+        $lang['strsqlopensinglequote'] = 'У запиті є незакрита одинарна лапка (\').';
+        $lang['strsqlopendoublequote'] = 'У запиті є незакрита подвійна лапка (").';
+        $lang['strsqlextraparen'] = 'У запиті є зайва закриваюча дужка ")".';
+        $lang['strsqlopenparen'] = 'У запиті є незакрита відкриваюча дужка "(".';
+        $lang['strsqlinvalidverb'] = 'Текст не схожий на коректну команду SQL.';
+        $lang['strsqlincomplete'] = 'SQL-запит неповний (перевірте поля, таблиці або крапку в кінці).';
+        $lang['strsqlupdatemissingset'] = 'У запиті UPDATE відсутнє речення SET.';
+        $lang['strsqlinsertmissinginto'] = 'У запиті INSERT відсутнє речення INTO.';
+        $lang['strsqldeletemissingfrom'] = 'У запиті DELETE відсутнє речення FROM.';
+        $lang['strsqlincompletetitle'] = 'Неповний SQL-запит';
+		
+		// SQL Upload Button and Toggle Tree Button
+        $lang['strsqldroptitle'] = 'Перетягніть SQL-скрипт сюди або натисніть, щоб вибрати';
+        $lang['strsqldropsub'] = 'Допустимі формати: .sql, .txt';
+        $lang['strsqlselectfile'] = 'Вибрати файл';
+        $lang['strsqlchangefile'] = 'Замінити';
+        $lang['strsqlremovefile'] = 'Видалити вибраний файл';
+        $lang['strsqlreadytoexecute'] = 'Готово до виконання';
+        $lang['strclearupload'] = 'Очистити';
+        $lang['strtoggletree'] = 'Перемкнути дерево';
+        $lang['strexpandtree'] = 'Розгорнути дерево';
 
 ?>

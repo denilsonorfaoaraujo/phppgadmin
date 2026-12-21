@@ -899,4 +899,33 @@
 	$lang['strpluginnotfound']  =  '错误：没有找到\'%s\'插件。请检查该插件是否在plugins/目录下，或插件是否包含plugin.php。注意插件名大小写敏感。';
 	$lang['stractionnotfound']  =  '错误：动作\'%s\'不在插件\'%s\'中，或没有被指定为合法的动作。';
 	$lang['strhooknotfound']  =  '错误：连接\'%s\'不可用.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'SQL 结构无效';
+	$lang['strsqlemptytitle'] = 'SQL 查询为空';
+	$lang['strsqlemptymsg'] = '请在执行前输入 SQL 语句。';
+	$lang['strsqlcontinueanyway'] = '仍要继续';
+	$lang['strsqlok'] = '确认';
+	$lang['strsqlopensinglequote'] = '查询中存在未闭合的单引号 (\')。';
+	$lang['strsqlopendoublequote'] = '查询中存在未闭合的双引号 (")。';
+	$lang['strsqlextraparen'] = '查询中多余了右括号 ")"。';
+	$lang['strsqlopenparen'] = '查询中存在未闭合的左括号 "("。';
+	$lang['strsqlinvalidverb'] = '文本似乎不是以有效的 SQL 命令开头。';
+	$lang['strsqlincomplete'] = 'SQL 查询不完整（请检查字段、表或末尾的点号）。';
+	$lang['strsqlupdatemissingset'] = 'UPDATE 语句缺少 SET 子句。';
+	$lang['strsqlinsertmissinginto'] = 'INSERT 语句缺少 INTO 子句。';
+	$lang['strsqldeletemissingfrom'] = 'DELETE 语句缺少 FROM 子句。';
+	$lang['strsqlincompletetitle'] = 'SQL 查询不完整';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = '将 SQL 脚本拖放到此处或点击选择';
+	$lang['strsqldropsub'] = '支持的格式：.sql, .txt';
+	$lang['strsqlselectfile'] = '选择文件';
+	$lang['strsqlchangefile'] = '更换';
+	$lang['strsqlremovefile'] = '移除所选文件';
+	$lang['strsqlreadytoexecute'] = '准备执行';
+	$lang['strclearupload'] = '清除';
+	$lang['strtoggletree'] = '切换树形目录';
+	$lang['strexpandtree'] = '展开树形目录';
+	
 ?>

@@ -21,8 +21,9 @@
 
 			// Check to see if the reports database exists
 			$rs = $data->getDatabase($this->conf['reports_db']);
-			if ($rs->recordCount() != 1) $status = -1;
-			else {
+			if (!$rs || $rs->recordCount() != 1) {
+				$status = -1;
+			} else {
 				// Create a new database access object.
 				$this->driver = $misc->getDatabaseAccessor($this->conf['reports_db']);
 				// Reports database should have been created in public schema
@@ -38,16 +39,21 @@
 		function getReports() {
 			global $misc;
 			// Filter for owned reports if necessary
-			if ($this->conf['owned_reports_only']) {
+			if (!empty($this->conf['owned_reports_only'])) {
 				$server_info = $misc->getServerInfo();
-				$filter['created_by'] = $server_info['username'];
+				$filter = array('created_by' => $server_info['username'] ?? '');
 				$ops = array('created_by' => '=');
+			} else {
+				$filter = $ops = array();
 			}
-			else $filter = $ops = array();
 
-			$sql = $this->driver->getSelectSQL($this->conf['reports_table'],
+			$sql = $this->driver->getSelectSQL(
+				$this->conf['reports_table'],
 				array('report_id', 'report_name', 'db_name', 'date_created', 'created_by', 'descr', 'report_sql', 'paginate'),
-				$filter, $ops, array('db_name' => 'asc', 'report_name' => 'asc'));
+				$filter,
+				$ops,
+				array('db_name' => 'asc', 'report_name' => 'asc')
+			);
 
 			return $this->driver->selectSet($sql);
 		}
@@ -58,9 +64,13 @@
 		 * @return A recordset
 		 */
 		function getReport($report_id) {
-			$sql = $this->driver->getSelectSQL($this->conf['reports_table'],
+			$sql = $this->driver->getSelectSQL(
+				$this->conf['reports_table'],
 				array('report_id', 'report_name', 'db_name', 'date_created', 'created_by', 'descr', 'report_sql', 'paginate'),
-				array('report_id' => $report_id), array('report_id' => '='), array());
+				array('report_id' => $report_id),
+				array('report_id' => '='),
+				array()
+			);
 
 			return $this->driver->selectSet($sql);
 		}
@@ -80,11 +90,13 @@
 			$temp = array(
 				'report_name' => $report_name,
 				'db_name' => $db_name,
-				'created_by' => $server_info['username'],
+				'created_by' => $server_info['username'] ?? '',
 				'report_sql' => $report_sql,
 				'paginate' => $paginate ? 'true' : 'false',
 			);
-			if ($descr != '') $temp['descr'] = $descr;
+			if ($descr != '') {
+				$temp['descr'] = $descr;
+			}
 
 			return $this->driver->insert($this->conf['reports_table'], $temp);
 		}
@@ -105,14 +117,17 @@
 			$temp = array(
 				'report_name' => $report_name,
 				'db_name' => $db_name,
-				'created_by' => $server_info['username'],
+				'created_by' => $server_info['username'] ?? '',
 				'report_sql' => $report_sql,
 				'paginate' => $paginate ? 'true' : 'false',
 				'descr' => $descr
 			);
 
-			return $this->driver->update($this->conf['reports_table'], $temp,
-							array('report_id' => $report_id));
+			return $this->driver->update(
+				$this->conf['reports_table'],
+				$temp,
+				array('report_id' => $report_id)
+			);
 		}
 
 		/**

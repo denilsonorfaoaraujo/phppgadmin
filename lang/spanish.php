@@ -902,4 +902,33 @@
 	$lang['strpluginnotfound'] = 'Error: el plugin \'%s\' no se encontró. Chequea si existe en la carpeta plugins/ , o si el plugin contiene un archivo llamado plugin.php. Los nombres de los plugin son sensibles a las mayúsculas';
 	$lang['stractionnotfound'] = 'Error: la acción \'%s\'  no se encontró en el \'%s\' del plugin, o no se especificó como acción.';
 	$lang['strhooknotfound'] = 'Error: el hook \'%s\' no está disponible.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Estructura SQL no válida';
+	$lang['strsqlemptytitle'] = 'Consulta SQL vacía';
+	$lang['strsqlemptymsg'] = 'Introduzca una instrucción SQL antes de ejecutar.';
+	$lang['strsqlcontinueanyway'] = 'Continuar de todos modos';
+	$lang['strsqlok'] = 'Aceptar';
+	$lang['strsqlopensinglequote'] = 'Hay una comilla simple (\') sin cerrar en la consulta.';
+	$lang['strsqlopendoublequote'] = 'Hay una comilla doble (") sin cerrar en la consulta.';
+	$lang['strsqlextraparen'] = 'Hay un paréntesis de cierre ")" de más en la consulta.';
+	$lang['strsqlopenparen'] = 'Hay un paréntesis de apertura "(" sin cerrar en la consulta.';
+	$lang['strsqlinvalidverb'] = 'El texto no parece comenzar con una orden SQL válida.';
+	$lang['strsqlincomplete'] = 'La consulta SQL está incompleta (revise los campos, las tablas o el punto final).';
+	$lang['strsqlupdatemissingset'] = 'A la instrucción UPDATE le falta la cláusula SET.';
+	$lang['strsqlinsertmissinginto'] = 'A la instrucción INSERT le falta la cláusula INTO.';
+	$lang['strsqldeletemissingfrom'] = 'A la instrucción DELETE le falta la cláusula FROM.';
+	$lang['strsqlincompletetitle'] = 'Consulta SQL incompleta';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Arrastre un script SQL aquí o haga clic para elegir';
+	$lang['strsqldropsub'] = 'Formatos aceptados: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Seleccionar archivo';
+	$lang['strsqlchangefile'] = 'Cambiar';
+	$lang['strsqlremovefile'] = 'Quitar archivo seleccionado';
+	$lang['strsqlreadytoexecute'] = 'Listo para ejecutar';
+	$lang['strclearupload'] = 'Limpiar';
+	$lang['strtoggletree'] = 'Alternar árbol';
+	$lang['strexpandtree'] = 'Expandir árbol';
+	
 ?>

@@ -903,4 +903,33 @@
 	$lang['strpluginnotfound'] = 'Error: plugin \'%s\' not found. Check if this plugin exists in the plugins/ directory, or if this plugins has a plugin.php file. Plugin\'s names are case sensitive';
 	$lang['stractionnotfound'] = 'Error: action \'%s\' not found in the \'%s\' plugin, or it was not specified as an action.';
 	$lang['strhooknotfound'] = 'Error: hook \'%s\' is not avaliable.';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'Invalid SQL structure';
+	$lang['strsqlemptytitle'] = 'Empty SQL query';
+	$lang['strsqlemptymsg'] = 'Enter a SQL statement before executing.';
+	$lang['strsqlcontinueanyway'] = 'Continue anyway';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'There is an unclosed single quote (\') in the query.';
+	$lang['strsqlopendoublequote'] = 'There is an unclosed double quote (") in the query.';
+	$lang['strsqlextraparen'] = 'There is an extra closing parenthesis ")" in the query.';
+	$lang['strsqlopenparen'] = 'There is an unclosed opening parenthesis "(" in the query.';
+	$lang['strsqlinvalidverb'] = 'The text does not appear to start with a valid SQL command.';
+	$lang['strsqlincomplete'] = 'The SQL query is incomplete (check fields, tables, or trailing dot).';
+	$lang['strsqlupdatemissingset'] = 'UPDATE statement missing SET clause.';
+	$lang['strsqlinsertmissinginto'] = 'INSERT statement missing INTO clause.';
+	$lang['strsqldeletemissingfrom'] = 'DELETE statement missing FROM clause.';
+	$lang['strsqlincompletetitle'] = 'Incomplete SQL query';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'Drop a SQL script here or click to choose';
+	$lang['strsqldropsub'] = 'Accepted formats: .sql, .txt';
+	$lang['strsqlselectfile'] = 'Select file';
+	$lang['strsqlchangefile'] = 'Change';
+	$lang['strsqlremovefile'] = 'Remove selected file';
+	$lang['strsqlreadytoexecute'] = 'Ready to execute';
+	$lang['strclearupload'] = 'Clear';
+	$lang['strtoggletree'] = 'Toggle tree';
+	$lang['strexpandtree'] = 'Expand tree';
+	
 ?>

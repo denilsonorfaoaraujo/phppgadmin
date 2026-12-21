@@ -611,5 +611,33 @@
 	$lang['strtopbar'] = '%s רץ על %s:%s -- אתה מחובר כמשתמש - &quot;%s&quot;';
 	$lang['strtimefmt'] = 'jS M, Y g:iA';
 	$lang['strhelp'] = 'עזרה';
+	
+	// SQL Autocomplete & Validation Modal
+	$lang['strsqlvalidationtitle'] = 'מבנה SQL לא תקין';
+	$lang['strsqlemptytitle'] = 'שאילתת SQL ריקה';
+	$lang['strsqlemptymsg'] = 'הזן פקודת SQL לפני ההפעלה.';
+	$lang['strsqlcontinueanyway'] = 'המשך בכל זאת';
+	$lang['strsqlok'] = 'OK';
+	$lang['strsqlopensinglequote'] = 'יש גרש בודד (\') פתוח ללא סגירה בשאילתה.';
+	$lang['strsqlopendoublequote'] = 'יש גרשיים כפולים (") פתוחים ללא סגירה בשאילתה.';
+	$lang['strsqlextraparen'] = 'יש סוגר ימני ")" מיותר בשאילתה.';
+	$lang['strsqlopenparen'] = 'יש סוגר שמאלי "(" פתוח ללא סגירה בשאילתה.';
+	$lang['strsqlinvalidverb'] = 'נראה שהטקסט אינו מתחיל בפקודת SQL תקינה.';
+	$lang['strsqlincomplete'] = 'שאילתת SQL אינה שלמה (בדוק שדות, טבלאות או נקודה בסוף).';
+	$lang['strsqlupdatemissingset'] = 'לפקודת UPDATE חסר סעיף SET.';
+	$lang['strsqlinsertmissinginto'] = 'לפקודת INSERT חסר סעיף INTO.';
+	$lang['strsqldeletemissingfrom'] = 'לפקודת DELETE חסר סעיף FROM.';
+	$lang['strsqlincompletetitle'] = 'שאילתת SQL לא שלמה';
+	
+	// SQL Upload Button and Toggle Tree Button
+	$lang['strsqldroptitle'] = 'גרור לכאן סקריפט SQL או לחץ לבחירה';
+	$lang['strsqldropsub'] = 'פורמטים נתמכים: .sql, .txt';
+	$lang['strsqlselectfile'] = 'בחר קובץ';
+	$lang['strsqlchangefile'] = 'החלף';
+	$lang['strsqlremovefile'] = 'הסר קובץ נבחר';
+	$lang['strsqlreadytoexecute'] = 'מוכן להפעלה';
+	$lang['strclearupload'] = 'נקה';
+	$lang['strtoggletree'] = 'החלף תצוגת עץ';
+	$lang['strexpandtree'] = 'הרחב עץ';
 
 ?>

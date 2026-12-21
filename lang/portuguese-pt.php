@@ -605,4 +605,32 @@ $lang['strtablespacealteredbad'] = 'Alteração do Espaçamento de Tabela falhou
 $lang['strhelp'] = 'Ajuda';
 $lang['strhelpicon'] = '?';
 
+// SQL Autocomplete & Validation Modal
+$lang['strsqlvalidationtitle'] = 'Estrutura SQL inválida';
+$lang['strsqlemptytitle'] = 'Consulta SQL vazia';
+$lang['strsqlemptymsg'] = 'Introduza uma instrução SQL antes de executar.';
+$lang['strsqlcontinueanyway'] = 'Continuar mesmo assim';
+$lang['strsqlok'] = 'OK';
+$lang['strsqlopensinglequote'] = 'Existe uma plica (\') aberta sem fecho na consulta.';
+$lang['strsqlopendoublequote'] = 'Existe uma aspa (") aberta sem fecho na consulta.';
+$lang['strsqlextraparen'] = 'Existe um parêntese de fecho ")" a mais na consulta.';
+$lang['strsqlopenparen'] = 'Existe um parêntese de abertura "(" aberto sem fecho na consulta.';
+$lang['strsqlinvalidverb'] = 'O texto não parece iniciar-se com um comando SQL válido.';
+$lang['strsqlincomplete'] = 'A consulta SQL está incompleta (verifique campos, tabelas ou o ponto final).';
+$lang['strsqlupdatemissingset'] = 'Comando UPDATE sem cláusula SET.';
+$lang['strsqlinsertmissinginto'] = 'Comando INSERT sem cláusula INTO.';
+$lang['strsqldeletemissingfrom'] = 'Comando DELETE sem cláusula FROM.';
+$lang['strsqlincompletetitle'] = 'Consulta SQL incompleta';
+
+// SQL Upload Button and Toggle Tree Button
+$lang['strsqldroptitle'] = 'Largue um script SQL aqui ou clique para escolher';
+$lang['strsqldropsub'] = 'Formatos aceites: .sql, .txt';
+$lang['strsqlselectfile'] = 'Selecionar ficheiro';
+$lang['strsqlchangefile'] = 'Alterar';
+$lang['strsqlremovefile'] = 'Remover ficheiro selecionado';
+$lang['strsqlreadytoexecute'] = 'Pronto para executar';
+$lang['strclearupload'] = 'Limpar';
+$lang['strtoggletree'] = 'Alternar árvore';
+$lang['strexpandtree'] = 'Expandir árvore';
+
 ?>
