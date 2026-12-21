@@ -15,7 +15,11 @@
 	function sqlCallback($query, $rs, $lineno) {
 		global $data, $misc, $lang, $_connection;
 		if ($rs === false) {
-			echo "<div class=\"table-wrap\"><p class=\"message\">", htmlspecialchars($_FILES['script']['name'], ENT_QUOTES, 'UTF-8'), ':', $lineno, ': ', nl2br(htmlspecialchars($_connection->getLastError(), ENT_QUOTES, 'UTF-8')), "</p></div>\n";
+			$scriptName = $_FILES['script']['name'] ?? 'script';
+			$lastError = (is_object($_connection) && method_exists($_connection, 'getLastError'))
+				? $_connection->getLastError()
+				: '';
+			echo "<div class=\"table-wrap\"><p class=\"message\">", htmlspecialchars($scriptName, ENT_QUOTES, 'UTF-8'), ':', $lineno, ': ', nl2br(htmlspecialchars($lastError, ENT_QUOTES, 'UTF-8')), "</p></div>\n";
 		} else {
 			switch (pg_result_status($rs)) {
 				case PGSQL_TUPLES_OK:
@@ -56,11 +60,35 @@
 		}
 	}
 
+	$server   = $_REQUEST['server'] ?? ($_POST['server'] ?? ($_SESSION['ppgLastContext']['server'] ?? ''));
+	$database = $_REQUEST['database'] ?? ($_POST['database'] ?? ($_SESSION['ppgLastContext']['database'] ?? ''));
+	$schema   = $_REQUEST['schema'] ?? ($_POST['schema'] ?? ($_SESSION['ppgLastContext']['schema'] ?? ''));
+
+	if ($server !== '')   $_REQUEST['server'] = $server;
+	if ($database !== '') $_REQUEST['database'] = $database;
+	if ($schema !== '')   $_REQUEST['schema'] = $schema;
+
+	$hasScriptUpload = (
+		isset($_FILES['script'])
+		&& is_array($_FILES['script'])
+		&& ($_FILES['script']['size'] ?? 0) > 0
+		&& !empty($_FILES['script']['tmp_name'])
+		&& is_uploaded_file($_FILES['script']['tmp_name'])
+	);
+
 	if (isset($_REQUEST['subject']) && $_REQUEST['subject'] == 'history') {
-		$_SESSION['sqlquery'] = $_SESSION['history'][$_REQUEST['server']][$_REQUEST['database']][$_GET['queryid']]['query'];
+		$queryId = $_GET['queryid'] ?? '';
+		$_SESSION['sqlquery'] = $_SESSION['history'][$server][$database][$queryId]['query'] ?? '';
+	} elseif ($hasScriptUpload) {
+		$uploadedSql = @file_get_contents($_FILES['script']['tmp_name']);
+		if ($uploadedSql !== false && trim($uploadedSql) !== '') {
+			$_SESSION['sqlquery'] = $uploadedSql;
+		} elseif (isset($_POST['query'])) {
+			$_SESSION['sqlquery'] = $_POST['query'];
+		}
 	} elseif (isset($_POST['query'])) {
 		$_SESSION['sqlquery'] = $_POST['query'];
-	} else {
+	} elseif (!isset($_SESSION['sqlquery'])) {
 		echo "could not find the query!!";
 	}
 
@@ -68,15 +96,39 @@
 		unset($_REQUEST['paginate']);
 		unset($_POST['paginate']);
 		unset($_GET['paginate']);
+		unset($_SESSION['ppg_sql_paginate']);
+	} elseif (isset($_REQUEST['paginate'])) {
+		$_SESSION['ppg_sql_paginate'] = 'on';
 	}
 
-	if (isset($_REQUEST['paginate']) && !(isset($_FILES['script']) && $_FILES['script']['size'] > 0)
-			&& (preg_match('/^\s*explain/i', $_SESSION['sqlquery']) == 0)) {
+	if (isset($_REQUEST['paginate']) && !$hasScriptUpload
+			&& (preg_match('/^\s*explain/i', (string)($_SESSION['sqlquery'] ?? '')) == 0)) {
+		if (!headers_sent()) {
+			$redirectParams = array();
+			if ($server !== '')   $redirectParams['server'] = $server;
+			if ($database !== '') $redirectParams['database'] = $database;
+			if ($schema !== '')   $redirectParams['schema'] = $schema;
+			if (isset($_REQUEST['search_path']) && $_REQUEST['search_path'] !== '') {
+				$redirectParams['search_path'] = $_REQUEST['search_path'];
+			}
+			if (isset($_REQUEST['return']) && $_REQUEST['return'] !== '') {
+				$redirectParams['return'] = $_REQUEST['return'];
+			}
+			if (isset($_REQUEST['nohistory'])) {
+				$redirectParams['nohistory'] = $_REQUEST['nohistory'];
+			}
+			$redirectParams['paginate'] = 'on';
+			$redirectParams['page'] = 1;
+
+			header('Location: display.php?' . http_build_query($redirectParams, '', '&'), true, 303);
+			exit;
+		}
+
 		include('./display.php');
 		exit;
 	}
 
-	$subject = isset($_REQUEST['subject']) ? $_REQUEST['subject'] : '';
+	$subject = $_REQUEST['subject'] ?? '';
 	$misc->printHeader($lang['strqueryresults'], '
 		<style type="text/css">
 			.sql-meta { display: inline-block; margin: 8px 8px 8px 0; padding: 5px 10px; background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: var(--radius-sm, 6px); font-size: 12.5px; }
@@ -99,15 +151,16 @@
 		$start_time = null;
 	}
 
-	if (isset($_FILES['script']) && $_FILES['script']['size'] > 0) {
+	$rs = null;
+	if ($hasScriptUpload) {
 		$data->executeScript('script', 'sqlCallback');
 	} else {
 		$data->conn->setFetchMode(ADODB_FETCH_NUM);
-		$rs = $data->conn->Execute($_SESSION['sqlquery']);
+		$rs = $data->conn->Execute($_SESSION['sqlquery'] ?? '');
 
 		if (is_object($rs)) {
 			if (!isset($_REQUEST['nohistory']))
-				$misc->saveScriptHistory($_SESSION['sqlquery']);
+				$misc->saveScriptHistory($_SESSION['sqlquery'] ?? '');
 
 			if ($rs->recordCount() > 0) {
 				echo "<div class=\"table-wrap\"><table>\n<tr>";
@@ -156,19 +209,21 @@
 
 	$navlinks = array();
 	$fields = array(
-		'server' => $_REQUEST['server'],
-		'database' => $_REQUEST['database'],
+		'server' => $server,
+		'database' => $database,
 	);
 
-	if (isset($_REQUEST['schema']))
-		$fields['schema'] = $_REQUEST['schema'];
+	if ($schema !== '')
+		$fields['schema'] = $schema;
 
 	if (isset($_REQUEST['return'])) {
 		$urlvars = $misc->getSubjectParams($_REQUEST['return']);
-		$navlinks['back'] = array(
-			'attr' => array('href' => array('url' => $urlvars['url'], 'urlvars' => $urlvars['params'])),
-			'content' => $lang['strback']
-		);
+		if (is_array($urlvars)) {
+			$navlinks['back'] = array(
+				'attr' => array('href' => array('url' => $urlvars['url'], 'urlvars' => $urlvars['params'])),
+				'content' => $lang['strback']
+			);
+		}
 	}
 
 	$navlinks['alter'] = array(
@@ -176,8 +231,8 @@
 		'content' => $lang['streditsql']
 	);
 
-	if (isset($_SESSION['sqlquery']) && isset($rs) && is_object($rs) && $rs->recordCount() > 0) {
-		if (isset($_REQUEST['schema'])) {
+	if (isset($_SESSION['sqlquery']) && is_object($rs) && $rs->recordCount() > 0) {
+		if ($schema !== '') {
 			$navlinks['createview'] = array(
 				'attr' => array('href' => array('url' => 'views.php', 'urlvars' => array_merge($fields, array('action' => 'create')))),
 				'content' => $lang['strcreateview']

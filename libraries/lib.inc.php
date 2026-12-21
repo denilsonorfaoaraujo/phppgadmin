@@ -11,7 +11,7 @@
 
 	// Set error reporting level to max
 	error_reporting(E_ALL);
- 
+
 	// Application name
 	$appName = 'phpPgAdmin';
 
@@ -50,7 +50,7 @@
 	require_once('./classes/Misc.php');
 	$misc = new Misc();
 
-	// Start session (if not auto-started)
+	// Start session (if not auto-started) BEFORE setHREF()/setForm()
 	if (!ini_get('session.auto_start')) {
 		session_name('PPA_ID');
 		session_start();
@@ -64,7 +64,42 @@
 		$misc->stripVar($_REQUEST);
 	}
 
-	// This has to be deferred until after stripVar above
+	// Restore connection context for POSTs that only send `query` (e.g. results screen)
+	$ctxServer = $_REQUEST['server'] ?? ($_POST['server'] ?? ($_GET['server'] ?? ''));
+	$ctxDb     = $_REQUEST['database'] ?? ($_POST['database'] ?? ($_GET['database'] ?? ''));
+	$ctxSchema = $_REQUEST['schema'] ?? ($_POST['schema'] ?? ($_GET['schema'] ?? ''));
+
+	if ($ctxServer === '' && isset($_SESSION['ppgLastContext']['server'])) {
+		$ctxServer = (string)$_SESSION['ppgLastContext']['server'];
+	} elseif ($ctxServer === '' && !empty($_SESSION['webdbLogin']) && is_array($_SESSION['webdbLogin']) && count($_SESSION['webdbLogin']) === 1) {
+		$loginKeys = array_keys($_SESSION['webdbLogin']);
+		$ctxServer = (string)$loginKeys[0];
+	}
+
+	if ($ctxDb === '' && isset($_SESSION['ppgLastContext']['database'])
+		&& (!isset($_SESSION['ppgLastContext']['server']) || $_SESSION['ppgLastContext']['server'] === $ctxServer)) {
+		$ctxDb = (string)$_SESSION['ppgLastContext']['database'];
+	}
+
+	if ($ctxSchema === '' && isset($_SESSION['ppgLastContext']['schema'])
+		&& $ctxDb !== '' && ($_SESSION['ppgLastContext']['database'] ?? '') === $ctxDb) {
+		$ctxSchema = (string)$_SESSION['ppgLastContext']['schema'];
+	}
+
+	if ($ctxServer !== '') {
+		$_REQUEST['server'] = $ctxServer;
+		if (!isset($_POST['server']) || $_POST['server'] === '') $_POST['server'] = $ctxServer;
+		if (!isset($_GET['server']) || $_GET['server'] === '') $_GET['server'] = $ctxServer;
+	}
+	if ($ctxDb !== '') {
+		$_REQUEST['database'] = $ctxDb;
+		if (!isset($_POST['database']) || $_POST['database'] === '') $_POST['database'] = $ctxDb;
+	}
+	if ($ctxSchema !== '') {
+		$_REQUEST['schema'] = $ctxSchema;
+	}
+
+	// This has to be deferred until after stripVar and context restore above
 	$misc->setHREF();
 	$misc->setForm();
 
@@ -166,20 +201,16 @@
 
 	// 4. Check for acceptable languages in HTTP_ACCEPT_LANGUAGE var
 	if (!isset($_language) && $conf['default_lang'] == 'auto' && isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
-		// extract acceptable language tags
-		// (http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4)
 		preg_match_all('/\s*([a-z]{1,8}(?:-[a-z]{1,8})*)(?:;q=([01](?:.[0-9]{0,3})?))?\s*(?:,|$)/', strtolower($_SERVER['HTTP_ACCEPT_LANGUAGE']), $_m, PREG_SET_ORDER);
-		foreach($_m as $_l) {  // $_l[1] = language tag, [2] = quality
-			if (!isset($_l[2])) $_l[2] = 1;  // Default quality to 1
+		foreach($_m as $_l) {
+			if (!isset($_l[2])) $_l[2] = 1;
 			if ($_l[2] > 0 && $_l[2] <= 1 && isset($availableLanguages[$_l[1]])) {
-				// Build up array of (quality => language_file)
 				$_acceptLang[$_l[2]] = $availableLanguages[$_l[1]];
 			}
 		}
 		unset($_m);
 		unset($_l);
 		if (isset($_acceptLang)) {
-			// Sort acceptable languages by quality
 			krsort($_acceptLang, SORT_NUMERIC);
 			$_language = reset($_acceptLang);
 			unset($_acceptLang);
@@ -195,7 +226,6 @@
 	if (!isset($_language))
 		$_language = 'english';
 
-
 	// Import the language file
 	if (isset($_language)) {
 		include("./lang/{$_language}.php");
@@ -210,9 +240,9 @@
 
 	// Check php libraries
 	$php_libraries_requirements = [
-		// required_function => name_of_the_php_library
 		'pg_connect' => 'pgsql',
-		'mb_strlen' => 'mbstring'];
+		'mb_strlen' => 'mbstring'
+	];
 	$missing_libraries = [];
 	foreach($php_libraries_requirements as $funcname => $lib)
 		if (!function_exists($funcname))
@@ -229,10 +259,10 @@
 
 	// Create data accessor object, if necessary
 	if (!isset($_no_db_connection)) {
-		if (!isset($_REQUEST['server'])) {
+		if (!isset($_REQUEST['server']) || $_REQUEST['server'] === '') {
 			echo $lang['strnoserversupplied'];
 			exit;
-	    }
+		}
 		$_server_info = $misc->getServerInfo();
 
 		/* starting with PostgreSQL 9.0, we can set the application name */
@@ -247,7 +277,7 @@
 
 		// Connect to the current database, or if one is not specified
 		// then connect to the default database.
-		if (isset($_REQUEST['database']))
+		if (isset($_REQUEST['database']) && $_REQUEST['database'] !== '')
 			$_curr_db = $_REQUEST['database'];
 		else
 			$_curr_db = $_server_info['defaultdb'];
@@ -257,9 +287,15 @@
 		// Connect to database and set the global $data variable
 		$data = $misc->getDatabaseAccessor($_curr_db);
 
+		$_SESSION['ppgLastContext'] = array(
+			'server'   => $_REQUEST['server'],
+			'database' => $_curr_db,
+			'schema'   => $_REQUEST['schema'] ?? '',
+		);
+
 		// If schema is defined and database supports schemas, then set the
 		// schema explicitly.
-		if (isset($_REQUEST['database']) && isset($_REQUEST['schema'])) {
+		if (isset($_REQUEST['database']) && isset($_REQUEST['schema']) && $_REQUEST['schema'] !== '') {
 			$status = $data->setSchema($_REQUEST['schema']);
 			if ($status != 0) {
 				echo $lang['strbadschema'];

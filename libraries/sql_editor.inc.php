@@ -373,6 +373,28 @@ define('PPG_SQL_EDITOR_LOADED', true);
 			});
 		}
 
+		// Ressincroniza o <pre> ao restaurar a página pelo botão Voltar (bfcache)
+		function forceRestoreSync() {
+			sync();
+			lastHeight = 0;
+			syncHeight();
+			requestAnimationFrame(function () {
+				sync();
+				syncHeight();
+			});
+		}
+
+		window.addEventListener('pageshow', function () {
+			forceRestoreSync();
+			setTimeout(forceRestoreSync, 60);
+		});
+
+		textarea.addEventListener('focus', function () {
+			if ((textarea.value || '') !== '' && highlight.textContent.trim() === '') {
+				sync();
+			}
+		});
+
 		sync();
 		syncHeight();
 	}
@@ -531,6 +553,14 @@ define('PPG_SQL_EDITOR_LOADED', true);
 		var targets = document.querySelectorAll(SQL_TEXTAREA_SELECTOR);
 		for (var i = 0; i < targets.length; i++) {
 			upgradeSqlTextarea(targets[i]);
+		}
+		var existingEditors = document.querySelectorAll('.ppg-sql-editor');
+		for (var k = 0; k < existingEditors.length; k++) {
+			var ta = existingEditors[k].querySelector('textarea.ppg-sql-textarea');
+			var pre = existingEditors[k].querySelector('pre.ppg-sql-highlight');
+			if (ta && pre && (ta.value || '') !== '' && pre.textContent.trim() === '') {
+				ta.dispatchEvent(new Event('input', { bubbles: true }));
+			}
 		}
 		var inputs = document.querySelectorAll('input[type="file"]');
 		for (var j = 0; j < inputs.length; j++) {

@@ -23,7 +23,7 @@
 	function doSignal() {
 		global $data, $lang;
 
-		$status = $data->sendSignal($_REQUEST['pid'], $_REQUEST['signal']);
+		$status = $data->sendSignal($_REQUEST['pid'] ?? 0, $_REQUEST['signal'] ?? '');
 		if ($status == 0)
 			doProcesses($lang['strsignalsent']);
 		else
@@ -259,9 +259,11 @@
 	function currentProcesses($isAjax = false) {
 		global $data, $misc, $lang;
 
+		$dbName = $_REQUEST['database'] ?? ($_SESSION['ppgLastContext']['database'] ?? '');
+
 		if ($data->hasPreparedXacts()) {
 			echo "<h3>{$lang['strpreparedxacts']}</h3>\n";
-			$prep_xacts = $data->getPreparedXacts($_REQUEST['database']);
+			$prep_xacts = $data->getPreparedXacts($dbName);
 			$columns = array(
 				'transaction' => array('title' => $lang['strxactid'], 'field' => field('transaction')),
 				'gid' => array('title' => $lang['strgid'], 'field' => field('gid')),
@@ -273,7 +275,7 @@
 		}
 
 		echo "<h3>{$lang['strprocesses']}</h3>\n";
-		$processes = $data->getProcesses($_REQUEST['database']);
+		$processes = $data->getProcesses($dbName);
 		$columns = array(
 			'user' => array('title' => $lang['strusername'], 'field' => field('usename')),
 			'process' => array('title' => $lang['strprocess'], 'field' => field('pid')),
@@ -396,7 +398,7 @@
 	if ($action == 'locks' or $action == 'processes') {
 		$scripts .= "<script src=\"js/database.js\" type=\"text/javascript\"></script>";
 		$refreshTime = $conf['ajax_refresh'] * 1000;
-		$scripts .= "<script type=\"text/javascript\">\nvar Database = {\najax_time_refresh: {$refreshTime},\nstr_start: {text:'{$lang['strstart']}',icon: '". $misc->icon('Execute') ."'},\nstr_stop: {text:'{$lang['strstop']}',icon: '". $misc->icon('Stop') ."'},\nload_icon: '". $misc->icon('Loading') ."',\nserver:'". htmlspecialchars($_REQUEST['server'], ENT_QUOTES, 'UTF-8') ."',\ndbname:'". htmlspecialchars($_REQUEST['database'], ENT_QUOTES, 'UTF-8') ."',\naction:'refresh_{$action}',\nerrmsg: '". str_replace("'", "\'", $lang['strconnectionfail']) ."'\n};\n</script>\n";
+		$scripts .= "<script type=\"text/javascript\">\nvar Database = {\najax_time_refresh: {$refreshTime},\nstr_start: {text:'{$lang['strstart']}',icon: '". $misc->icon('Execute') ."'},\nstr_stop: {text:'{$lang['strstop']}',icon: '". $misc->icon('Stop') ."'},\nload_icon: '". $misc->icon('Loading') ."',\nserver:'". htmlspecialchars((string)($_REQUEST['server'] ?? ''), ENT_QUOTES, 'UTF-8') ."',\ndbname:'". htmlspecialchars((string)($_REQUEST['database'] ?? ''), ENT_QUOTES, 'UTF-8') ."',\naction:'refresh_{$action}',\nerrmsg: '". str_replace("'", "\'", $lang['strconnectionfail']) ."'\n};\n</script>\n";
 	}
 
 	$misc->printHeader($lang['strdatabase'], $scripts);
