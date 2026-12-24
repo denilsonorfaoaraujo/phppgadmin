@@ -2615,27 +2615,76 @@ class Postgres extends ADODB_base {
 	 * @return 0 success
 	 */
 	function deleteRow($table, $key, $schema=false) {
-		if (!is_array($key)) return -1;
-		else {
-			// Begin transaction.  We do this so that we can ensure only one row is
-			// deleted
-			$status = $this->beginTransaction();
-			if ($status != 0) {
-				$this->rollbackTransaction();
-				return -1;
-			}
-			
-			if ($schema === false) $schema = $this->_schema;
+		if (!is_array($key) || count($key) == 0)
+			return -1;
 
-			$status = $this->delete($table, $key, $schema);
-			if ($status != 0 || $this->conn->Affected_Rows() != 1) {
-				$this->rollbackTransaction();
-				return -2;
-			}
+		$f_schema = ($schema !== false && $schema !== '')
+			? $schema
+			: ($this->_schema ?: ($_REQUEST['schema'] ?? ($_SESSION['ppgLastContext']['schema'] ?? '')));
 
-			// End transaction
-			return $this->endTransaction();
+		if ($f_schema === '')
+			return -1;
+
+		$this->fieldClean($f_schema);
+		$this->fieldClean($table);
+
+		$sql = "DELETE FROM \"{$f_schema}\".\"{$table}\" WHERE ";
+		$first = true;
+		foreach ($key as $k => $v) {
+			$this->fieldClean($k);
+			if ($v === null) {
+				$cond = "\"{$k}\" IS NULL";
+			} else {
+				$this->clean($v);
+				$cond = "\"{$k}\"='{$v}'";
+			}
+			$sql .= ($first ? '' : ' AND ') . $cond;
+			$first = false;
 		}
+
+		$status = $this->beginTransaction();
+		if ($status != 0) {
+			$this->rollbackTransaction();
+			return -1;
+		}
+
+		$status = $this->execute($sql);
+		if ($status != 0) {
+			error_log('phpPgAdmin deleteRow SQL error: ' . $this->conn->ErrorMsg() . ' | SQL: ' . $sql);
+			$this->rollbackTransaction();
+			return -1;
+		}
+
+		$affected = $this->conn->Affected_Rows();
+		if ($affected === false || $affected === '' || $affected === null || (int)$affected < 0) {
+			$connId = $this->conn->_connectionID ?? null;
+			$queryId = $this->conn->_queryID ?? null;
+			if (is_resource($queryId) || (class_exists('PgSql\Result') && $queryId instanceof \PgSql\Result)) {
+				$affected = @pg_affected_rows($queryId);
+			} elseif (is_resource($connId) || (class_exists('PgSql\Connection') && $connId instanceof \PgSql\Connection)) {
+				$lastRes = @pg_get_result($connId);
+				if ($lastRes) {
+					$affected = @pg_affected_rows($lastRes);
+				}
+			}
+		}
+
+		// Fallback para ADOdb legado no PHP 8.x quando o driver não expõe Affected_Rows() em DELETE
+		if ($affected === false || $affected === null || $affected === '' || (int)$affected < 0) {
+			$errMsg = method_exists($this->conn, 'ErrorMsg') ? $this->conn->ErrorMsg() : '';
+			if ($errMsg === '') {
+				error_log('phpPgAdmin deleteRow fallback commit (Affected_Rows=false) | SQL: ' . $sql);
+				return $this->endTransaction();
+			}
+		}
+
+		if ((int)$affected !== 1) {
+			error_log('phpPgAdmin deleteRow affected=' . var_export($affected, true) . ' | SQL: ' . $sql);
+			$this->rollbackTransaction();
+			return -2;
+		}
+
+		return $this->endTransaction();
 	}
 
 	// Sequence functions

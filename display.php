@@ -33,9 +33,14 @@
 		}
 
 		$candidates = array($rawKey);
-		$decoded = urldecode($rawKey);
-		if ($decoded !== $rawKey) {
+		$current = $rawKey;
+		for ($i = 0; $i < 3; $i++) {
+			$decoded = urldecode($current);
+			if ($decoded === $current) {
+				break;
+			}
 			$candidates[] = $decoded;
+			$current = $decoded;
 		}
 
 		foreach ($candidates as $candidate) {
@@ -46,6 +51,13 @@
 			}
 			if (is_array($parsed)) {
 				return $parsed;
+			}
+		}
+
+		foreach ($candidates as $candidate) {
+			$json = json_decode($candidate, true);
+			if (is_array($json)) {
+				return $json;
 			}
 		}
 
@@ -278,7 +290,15 @@
 		global $data, $misc;
 		global $lang;
 
-		$key = isset($_REQUEST['key']) ? ppgDecodeRowKey($_REQUEST['key']) : array();
+		$rawKey = $_POST['key'] ?? ($_REQUEST['key'] ?? '');
+		$key = ppgDecodeRowKey($rawKey);
+		if (empty($key) && is_string($rawKey) && $rawKey !== '') {
+			$jsonKey = json_decode($rawKey, true);
+			if (is_array($jsonKey)) {
+				$key = $jsonKey;
+			}
+		}
+
 		$subject = $_REQUEST['subject'] ?? 'table';
 		$table = $_REQUEST['table'] ?? '';
 
@@ -291,7 +311,7 @@
 			echo "<div class=\"ppg-panel\">\n<form action=\"display.php\" method=\"post\">\n";
 			echo $misc->form;
 
-			if ($rs->recordCount() == 1) {
+			if (is_object($rs) && $rs->recordCount() == 1) {
 				echo "<p>{$lang['strconfdeleterow']}</p>\n";
 
 				$fkinfo = array();
@@ -306,7 +326,7 @@
 				echo "<div class=\"ppg-actions\"><input type=\"hidden\" name=\"action\" value=\"delrow\" />\n";
 				echo "<input type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
 				echo "<input type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" /></div>\n";
-			} elseif ($rs->recordCount() != 1) {
+			} elseif (is_object($rs) && $rs->recordCount() != 1) {
 				echo "<p>{$lang['strrownotunique']}</p>\n";
 				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			} else {
@@ -327,14 +347,15 @@
 			echo "<input type=\"hidden\" name=\"sortkey\" value=\"", htmlspecialchars((string)($_REQUEST['sortkey'] ?? ''), ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo "<input type=\"hidden\" name=\"sortdir\" value=\"", htmlspecialchars((string)($_REQUEST['sortdir'] ?? ''), ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo "<input type=\"hidden\" name=\"strings\" value=\"", htmlspecialchars((string)($_REQUEST['strings'] ?? 'collapsed'), ENT_QUOTES, 'UTF-8'), "\" />\n";
-			echo "<input type=\"hidden\" name=\"key\" value=\"", htmlspecialchars(urlencode(serialize($key)), ENT_QUOTES, 'UTF-8'), "\" />\n";
+			echo "<input type=\"hidden\" name=\"key\" value=\"", htmlspecialchars(serialize($key), ENT_QUOTES, 'UTF-8'), "\" />\n";
 			echo "</form>\n</div>\n";
 		} else {
 			if (empty($key)) {
 				doBrowse($lang['strrownotunique']);
 				return;
 			}
-			$status = $data->deleteRow($_POST['table'] ?? $table, $key);
+			$tableName = $_POST['table'] ?? $table;
+			$status = $data->deleteRow($tableName, $key);
 			if ($status == 0)
 				doBrowse($lang['strrowdeleted']);
 			elseif ($status == -2)
@@ -501,6 +522,9 @@
 	/**
 	 * Displays requested data
 	 */
+	/**
+	 * Displays requested data
+	 */
 	function doBrowse($msg = '') {
 		global $data, $conf, $misc, $lang, $plugin_manager;
 
@@ -515,9 +539,12 @@
 		if ($database !== '') $_REQUEST['database'] = $database;
 		if ($schema !== '')   $_REQUEST['schema'] = $schema;
 
-		if (isset($_REQUEST['subject'])) {
+		$object = null;
+		if (isset($_REQUEST['subject']) && $_REQUEST['subject'] !== '') {
 			$subject = $_REQUEST['subject'];
-			if (isset($_REQUEST[$subject])) $object = $_REQUEST[$subject];
+			if (isset($_REQUEST[$subject]) && $_REQUEST[$subject] !== '') {
+				$object = $_REQUEST[$subject];
+			}
 		} else {
 			$subject = '';
 		}
@@ -525,7 +552,7 @@
 		$misc->printTrail(($subject !== '') ? $subject : 'database');
 		$misc->printTabs($subject, 'browse');
 
-		if (isset($_REQUEST['fkey'])) {
+		if (isset($_REQUEST['fkey']) && is_array($_REQUEST['fkey']) && isset($_REQUEST['table'])) {
 			$ops = array();
 			foreach ($_REQUEST['fkey'] as $x => $y) {
 				$ops[$x] = '=';
@@ -534,8 +561,8 @@
 			$_REQUEST['query'] = $query;
 		}
 
-		if (isset($object)) {
-			if (isset($_REQUEST['query'])) {
+		if ($object !== null) {
+			if (isset($_REQUEST['query']) && $_REQUEST['query'] !== '') {
 				$_SESSION['sqlquery'] = $_REQUEST['query'];
 				$misc->printTitle($lang['strselect']);
 				$type = 'SELECT';
@@ -544,8 +571,9 @@
 			}
 		} else {
 			$misc->printTitle($lang['strqueryresults']);
-			if (isset($_POST['query']))
+			if (isset($_POST['query'])) {
 				$_SESSION['sqlquery'] = $_POST['query'];
+			}
 			$type = 'QUERY';
 		}
 
@@ -555,42 +583,86 @@
 		if (!isset($_REQUEST['sortdir'])) $_REQUEST['sortdir'] = '';
 		if (!isset($_REQUEST['strings'])) $_REQUEST['strings'] = 'collapsed';
 
-		$key = isset($object) ? $data->getRowIdentifier($object) : array();
+		$key = array();
+		if ($object !== null && method_exists($data, 'getRowIdentifier')) {
+			try {
+				$tmpKey = $data->getRowIdentifier($object);
+				if (is_array($tmpKey)) {
+					$key = $tmpKey;
+				}
+			} catch (Throwable $e) {
+				echo '<div class="ppg-panel"><p class="message">getRowIdentifier: ', htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'), '</p></div>';
+			}
+		}
 
-		if (isset($_REQUEST['search_path'])) {
+		if (isset($_REQUEST['search_path']) && $_REQUEST['search_path'] !== '') {
 			if ($data->setSearchPath(array_map('trim', explode(',', $_REQUEST['search_path']))) != 0) {
 				return;
 			}
 		}
 
-		$fkey_information =& getFKInfo();
+		try {
+			$fkey_information =& getFKInfo();
+		} catch (Throwable $e) {
+			$fkey_information = array('byconstr' => array(), 'byfield' => array());
+			echo '<div class="ppg-panel"><p class="message">getFKInfo: ', htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'), '</p></div>';
+		}
 
 		$max_pages = null;
-		$rs = $data->browseQuery(
-			$type,
-			isset($object) ? $object : null,
-			isset($_SESSION['sqlquery']) ? $_SESSION['sqlquery'] : null,
-			$_REQUEST['sortkey'],
-			$_REQUEST['sortdir'],
-			$_REQUEST['page'],
-			$conf['max_rows'],
-			$max_pages,
-			isset($fkey_information['pkey']) ? $fkey_information['pkey'] : null
-		);
+		$queryForBrowse = ($type === 'TABLE') ? null : ($_SESSION['sqlquery'] ?? null);
+		$pageNum = (isset($_REQUEST['page']) && is_numeric($_REQUEST['page']) && (int)$_REQUEST['page'] > 0) ? (int)$_REQUEST['page'] : 1;
+		$_REQUEST['page'] = $pageNum;
 
-		if ($rs === -3 && $max_pages >= 1 && is_numeric($_REQUEST['page']) && $_REQUEST['page'] > $max_pages) {
-			$_REQUEST['page'] = (int)$max_pages;
-			$rs = $data->browseQuery(
+		$pkeyParam = $fkey_information['pkey'] ?? null;
+		$canPassPkey = false;
+		if ($pkeyParam !== null && method_exists($data, 'browseQuery')) {
+			$refBrowse = new ReflectionMethod($data, 'browseQuery');
+			$canPassPkey = ($refBrowse->getNumberOfParameters() >= 9);
+		}
+
+		$callBrowse = function ($pageArg) use ($data, $type, $object, $queryForBrowse, &$max_pages, $conf, $canPassPkey, $pkeyParam) {
+			if ($canPassPkey) {
+				return $data->browseQuery(
+					$type,
+					$object,
+					$queryForBrowse,
+					$_REQUEST['sortkey'],
+					$_REQUEST['sortdir'],
+					$pageArg,
+					$conf['max_rows'],
+					$max_pages,
+					$pkeyParam
+				);
+			}
+			return $data->browseQuery(
 				$type,
-				isset($object) ? $object : null,
-				isset($_SESSION['sqlquery']) ? $_SESSION['sqlquery'] : null,
+				$object,
+				$queryForBrowse,
 				$_REQUEST['sortkey'],
 				$_REQUEST['sortdir'],
-				$_REQUEST['page'],
+				$pageArg,
 				$conf['max_rows'],
-				$max_pages,
-				isset($fkey_information['pkey']) ? $fkey_information['pkey'] : null
+				$max_pages
 			);
+		};
+
+		try {
+			$rs = $callBrowse($pageNum);
+			if ($rs === -3 && is_numeric($max_pages) && $max_pages >= 1 && $pageNum > (int)$max_pages) {
+				$pageNum = (int)$max_pages;
+				$_REQUEST['page'] = $pageNum;
+				$rs = $callBrowse($pageNum);
+			}
+		} catch (Throwable $e) {
+			$rs = null;
+			echo '<div class="ppg-panel"><p class="message">', htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'), '</p></div>';
+		}
+
+		if (!is_object($rs) && is_int($rs) && $rs < 0) {
+			$errMsg = ($rs === -2)
+				? ($lang['strbadpgversion'] ?? 'Versão do PostgreSQL não suportada.')
+				: ($lang['strnodata'] ?? 'Sem dados.');
+			echo '<p class="sql-meta">browseQuery(' . $rs . '): ', htmlspecialchars((string)$errMsg, ENT_QUOTES, 'UTF-8'), "</p>\n";
 		}
 
 		$_gets = array(
@@ -599,15 +671,15 @@
 		);
 
 		if ($schema !== '') $_gets['schema'] = $schema;
-		if (isset($object)) $_gets[$subject] = $object;
+		if ($object !== null && $subject !== '') $_gets[$subject] = $object;
 		if ($subject !== '') $_gets['subject'] = $subject;
-		if (isset($_REQUEST['query'])) $_gets['query'] = $_REQUEST['query'];
-		if (isset($_REQUEST['count'])) $_gets['count'] = $_REQUEST['count'];
-		if (isset($_REQUEST['return'])) $_gets['return'] = $_REQUEST['return'];
-		if (isset($_REQUEST['search_path'])) $_gets['search_path'] = $_REQUEST['search_path'];
-		if (isset($_REQUEST['table'])) $_gets['table'] = $_REQUEST['table'];
-		if (isset($_REQUEST['sortkey'])) $_gets['sortkey'] = $_REQUEST['sortkey'];
-		if (isset($_REQUEST['sortdir'])) $_gets['sortdir'] = $_REQUEST['sortdir'];
+		if ($type !== 'TABLE' && isset($_REQUEST['query']) && $_REQUEST['query'] !== '') $_gets['query'] = $_REQUEST['query'];
+		if (isset($_REQUEST['count']) && $_REQUEST['count'] !== '') $_gets['count'] = $_REQUEST['count'];
+		if (isset($_REQUEST['return']) && $_REQUEST['return'] !== '') $_gets['return'] = $_REQUEST['return'];
+		if (isset($_REQUEST['search_path']) && $_REQUEST['search_path'] !== '') $_gets['search_path'] = $_REQUEST['search_path'];
+		if (isset($_REQUEST['table']) && $_REQUEST['table'] !== '') $_gets['table'] = $_REQUEST['table'];
+		if ($_REQUEST['sortkey'] !== '') $_gets['sortkey'] = $_REQUEST['sortkey'];
+		if ($_REQUEST['sortdir'] !== '') $_gets['sortdir'] = $_REQUEST['sortdir'];
 		if (isset($_REQUEST['nohistory'])) $_gets['nohistory'] = $_REQUEST['nohistory'];
 		$_gets['strings'] = $_REQUEST['strings'];
 
@@ -615,22 +687,42 @@
 			$misc->saveScriptHistory($_SESSION['sqlquery']);
 		}
 
-		if ($type != 'TABLE' && isset($_SESSION['sqlquery'])) {
+		$quoteIdent = function ($ident) use ($data) {
+			$ident = (string)$ident;
+			if (method_exists($data, 'escapeIdentifier')) {
+				return $data->escapeIdentifier($ident);
+			}
+			$conn = null;
+			if (isset($data->conn) && is_object($data->conn)) {
+				$conn = $data->conn->_connectionID ?? ($data->conn->connection ?? null);
+			}
+			if (is_resource($conn) || (class_exists('PgSql\Connection') && $conn instanceof \PgSql\Connection)) {
+				$escaped = @pg_escape_identifier($conn, $ident);
+				if ($escaped !== false) {
+					return $escaped;
+				}
+			}
+			return '"' . str_replace('"', '""', $ident) . '"';
+		};
+
+		if ($type === 'QUERY' && isset($_SESSION['sqlquery'])) {
 			$query = $_SESSION['sqlquery'];
-		} elseif (isset($_REQUEST['query'])) {
+		} elseif ($type === 'SELECT' && isset($_REQUEST['query'])) {
 			$query = $_REQUEST['query'];
 		} else {
-			$query = "SELECT * FROM " . $data->escapeIdentifier($schema);
-			if (($subject === 'view') && isset($_REQUEST['view'])) {
-				$query = "{$query}." . $data->escapeIdentifier($_REQUEST['view']) . ";";
-			} elseif (isset($_REQUEST['table'])) {
-				$query = "{$query}." . $data->escapeIdentifier($_REQUEST['table']) . ";";
+			$query = 'SELECT * FROM ' . $quoteIdent($schema);
+			if ($subject === 'view' && isset($_REQUEST['view']) && $_REQUEST['view'] !== '') {
+				$query .= '.' . $quoteIdent($_REQUEST['view']) . ';';
+			} elseif (isset($_REQUEST['table']) && $_REQUEST['table'] !== '') {
+				$query .= '.' . $quoteIdent($_REQUEST['table']) . ';';
+			} else {
+				$query .= ';';
 			}
 		}
 
 		$paginateChecked = (
 			(isset($_REQUEST['paginate']) && $_REQUEST['paginate'] !== 'f')
-			|| isset($_SESSION['ppg_sql_paginate'])
+			|| ($type === 'QUERY' && isset($_SESSION['ppg_sql_paginate']))
 		);
 
 		echo '<div class="ppg-panel sql-query-box"><form method="POST" action="display.php" enctype="multipart/form-data">';
@@ -638,7 +730,7 @@
 			if ($_k == 'query') continue;
 			echo "<input type=\"hidden\" name=\"", htmlspecialchars((string)$_k, ENT_QUOTES, 'UTF-8'), "\" value=\"", htmlspecialchars((string)$_v, ENT_QUOTES, 'UTF-8'), "\" />\n";
 		}
-		echo "<input type=\"hidden\" name=\"page\" value=\"", htmlspecialchars((string)$_REQUEST['page'], ENT_QUOTES, 'UTF-8'), "\" />\n";
+		echo "<input type=\"hidden\" name=\"page\" value=\"", htmlspecialchars((string)$pageNum, ENT_QUOTES, 'UTF-8'), "\" />\n";
 		echo '<textarea class="sql-editor" name="query" rows="5" cols="100" spellcheck="false">';
 		echo htmlspecialchars((string)$query, ENT_QUOTES, 'UTF-8');
 		echo "</textarea>\n";
@@ -659,12 +751,13 @@
 		echo "</div>\n</form></div>\n";
 
 		if (is_object($rs) && $rs->recordCount() > 0) {
-			$misc->printPages($_REQUEST['page'], $max_pages, $_gets);
+			$misc->printPages($pageNum, $max_pages, $_gets);
 
 			echo "<div class=\"table-wrap\"><table id=\"data\">\n<tr>";
 
+			$rsFields = is_array($rs->fields) ? array_keys($rs->fields) : array();
 			foreach ($key as $v) {
-				if (!in_array($v, array_keys($rs->fields))) {
+				if (!in_array($v, $rsFields, true)) {
 					$key = array();
 					break;
 				}
@@ -679,7 +772,7 @@
 							'urlvars' => array_merge(array(
 								'action' => 'confeditrow',
 								'strings' => $_REQUEST['strings'],
-								'page' => $_REQUEST['page'],
+								'page' => $pageNum,
 							), $_gets)
 						)
 					)
@@ -692,7 +785,7 @@
 							'urlvars' => array_merge(array(
 								'action' => 'confdelrow',
 								'strings' => $_REQUEST['strings'],
-								'page' => $_REQUEST['page'],
+								'page' => $pageNum,
 							), $_gets)
 						)
 					)
@@ -718,7 +811,7 @@
 			if ($colspan > 0 and count($key) > 0)
 				echo "<th colspan=\"{$colspan}\" class=\"data\">{$lang['stractions']}</th>\n";
 
-			printTableHeaderCells($rs, $_gets, isset($object));
+			printTableHeaderCells($rs, $_gets, $object !== null);
 
 			echo "</tr>\n";
 
@@ -732,7 +825,7 @@
 					$has_nulls = false;
 					$finfo = $rs->fieldTypesArray();
 					foreach ($key as $v) {
-						if ($rs->fields[$v] === null) {
+						if (!array_key_exists($v, $rs->fields) || $rs->fields[$v] === null) {
 							$has_nulls = true;
 							break;
 						}
@@ -772,7 +865,7 @@
 					}
 				}
 
-				printTableRowCells($rs, $fkey_information, isset($object));
+				printTableRowCells($rs, $fkey_information, $object !== null);
 
 				echo "</tr>\n";
 				$rs->moveNext();
@@ -781,9 +874,15 @@
 			echo "</table></div>\n";
 
 			echo "<p class=\"sql-meta\">", $rs->recordCount(), " {$lang['strrows']}</p>\n";
-			$misc->printPages($_REQUEST['page'], $max_pages, $_gets);
+			$misc->printPages($pageNum, $max_pages, $_gets);
 		} else {
-			echo "<p>{$lang['strnodata']}</p>\n";
+			$debugInfo = '';
+			if (isset($rs) && is_object($rs)) {
+				$debugInfo = ' (0 linhas)';
+			} elseif (isset($rs)) {
+				$debugInfo = ' (retorno: ' . var_export($rs, true) . ')';
+			}
+			echo '<p class="sql-meta">', htmlspecialchars((string)($lang['strnodata'] ?? 'Sem dados.') . $debugInfo, ENT_QUOTES, 'UTF-8'), "</p>\n";
 		}
 
 		$navlinks = array();
@@ -833,7 +932,7 @@
 							$_gets,
 							array(
 								'strings' => 'collapsed',
-								'page' => $_REQUEST['page']
+								'page' => $pageNum
 							))
 					)
 				),
@@ -848,14 +947,14 @@
 							$_gets,
 							array(
 								'strings' => 'expanded',
-								'page' => $_REQUEST['page']
+								'page' => $pageNum
 							))
 					)
 				),
 				'content' => $lang['strexpand']
 			);
 
-		if (isset($_SESSION['sqlquery']) && isset($rs) && is_object($rs) && $rs->recordCount() > 0) {
+		if ($type !== 'TABLE' && isset($_SESSION['sqlquery']) && is_object($rs) && $rs->recordCount() > 0) {
 			if ($schema !== '') {
 				$navlinks['createview'] = array(
 					'attr' => array(
@@ -886,7 +985,7 @@
 			);
 		}
 
-		if (isset($object) && ($subject == 'table'))
+		if ($object !== null && ($subject == 'table'))
 			$navlinks['insert'] = array(
 				'attr' => array(
 					'href' => array(
@@ -908,7 +1007,7 @@
 						$_gets,
 						array(
 							'strings' => $_REQUEST['strings'],
-							'page' => $_REQUEST['page']
+							'page' => $pageNum
 						))
 				)
 			),
