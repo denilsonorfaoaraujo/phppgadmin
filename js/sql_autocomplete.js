@@ -604,9 +604,31 @@ function t(key) {
 				form.submit();
 			}
 		}
+		
+		function hasUploadedScript(targetForm) {
+			const scopes = targetForm ? [targetForm, document] : [document];
+			for (const scope of scopes) {
+				const fileInput = scope.querySelector('input[type="file"][name="script"], input[type="file"]#script');
+				if (fileInput && fileInput.files && fileInput.files.length > 0) {
+					if (fileInput.files[0].size > 0) return true;
+				}
+			}
+			if (window.ppgUploadedScriptFile && window.ppgUploadedScriptFile.size > 0) {
+				return true;
+			}
+			const dz = (targetForm && targetForm.querySelector('.ppg-dropzone, .sql-dropzone')) || document.querySelector('.ppg-dropzone, .sql-dropzone');
+			if (dz && (dz.classList.contains('has-file') || dz.dataset.hasFile === '1')) {
+				return true;
+			}
+			return false;
+		}
 
 		function validateBeforeExecute(eventToCancel) {
 			if (hasActiveBypass()) {
+				return true;
+			}
+
+			if (hasUploadedScript(form)) {
 				return true;
 			}
 
