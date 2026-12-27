@@ -1773,7 +1773,7 @@
 				for ($i = $min_page; $i <= $max_page; $i++) {
 					#if ($i != $page) echo "<a class=\"pagenav\" href=\"?{$url}&amp;page={$i}\">$i</a>\n";
 					if ($i != $page) echo "<a class=\"pagenav\" href=\"display.php?{$url}&amp;page={$i}\">$i</a>\n";
-					else echo "$i\n";
+					else echo "<span class=\"pagenav current\">$i</span>\n";
 				}
 				if ($page != $pages) {
 					$temp = $page + 1;

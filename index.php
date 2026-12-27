@@ -98,6 +98,12 @@
 	.ppg-drag-shield.is-active {
 		display: block;
 	}
+	.ppg-pane-browser {
+		background: var(--bg-sidebar, #f8fafc);
+	}
+	.ppg-pane iframe#browser {
+		background: var(--bg-sidebar, #f8fafc);
+	}
 </style>
 
 <div class="ppg-shell" id="ppgShell">
